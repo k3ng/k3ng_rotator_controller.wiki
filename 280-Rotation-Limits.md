@@ -28,7 +28,7 @@ There is a corresponding feature and settings for elevation rotation limits:
 `#define el_limit_sense_pin 0  // input - low stops elevation rotation`
 
 ## Examples
-Example 1: Limit range of Az motion to 90 - 135 degrees and El motion to 10-60 degrees "90-135" means 45 degrees range of motion
+Example 1: Limit range of Az motion to 90 - 135 degrees and El motion to 10-60 degrees. "90-135" means 45 degrees range of motion.
  
 `#define AZ_MANUAL_ROTATE_CCW_LIMIT 90`
 
@@ -38,7 +38,7 @@ Example 1: Limit range of Az motion to 90 - 135 degrees and El motion to 10-60 d
 
 `#define EL_MANUAL_ROTATE_UP_LIMIT 60`
   
-Example 2: Limit range of Az motion to 45 - 135 degrees and El motion to 0-60 degrees "45-135" means a moving area from 45 degrees, via 360, 270, 180 degrees to 135 degrees this will give a 270 degrees range of motion
+Example 2: Limit range of Az motion to 45 - 135 degrees and El motion to 0-60 degrees. "45-135" means a moving area from 45 degrees, via 360, 270, 180 degrees to 135 degrees this will give a 270 degrees range of motion.
   
 `#define AZ_MANUAL_ROTATE_CCW_LIMIT 135`
 
