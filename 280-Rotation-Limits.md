@@ -29,6 +29,7 @@ There is a corresponding feature and settings for elevation rotation limits:
 
 ## Examples
 Example 1: Limit range of Az motion to 90 - 135 degrees and El motion to 10-60 degrees. "90-135" means 45 degrees range of motion.
+
 `#define AZIMUTH_STARTING_POINT_DEFAULT 90`
  
 `#define AZ_MANUAL_ROTATE_CCW_LIMIT 90`
@@ -40,6 +41,7 @@ Example 1: Limit range of Az motion to 90 - 135 degrees and El motion to 10-60 d
 `#define EL_MANUAL_ROTATE_UP_LIMIT 60`
   
 Example 2: Limit range of Az motion to 90 - 45 degrees and El motion to 0-60 degrees. "90-45" means a moving area from 90 degrees, via 180, 270, 360 degrees to 45 degrees this will give a 315 degrees range of motion.
+
 `#define AZIMUTH_STARTING_POINT_DEFAULT 90`
   
 `#define AZ_MANUAL_ROTATE_CCW_LIMIT 90`
