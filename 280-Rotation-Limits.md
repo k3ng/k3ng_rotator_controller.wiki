@@ -29,6 +29,7 @@ There is a corresponding feature and settings for elevation rotation limits:
 
 ## Examples
 Example 1: Limit range of Az motion to 90 - 135 degrees and El motion to 10-60 degrees. "90-135" means 45 degrees range of motion.
+`#define AZIMUTH_STARTING_POINT_DEFAULT 90`
  
 `#define AZ_MANUAL_ROTATE_CCW_LIMIT 90`
 
@@ -38,14 +39,15 @@ Example 1: Limit range of Az motion to 90 - 135 degrees and El motion to 10-60 d
 
 `#define EL_MANUAL_ROTATE_UP_LIMIT 60`
   
-Example 2: Limit range of Az motion to 45 - 135 degrees and El motion to 0-60 degrees. "45-135" means a moving area from 45 degrees, via 360, 270, 180 degrees to 135 degrees this will give a 270 degrees range of motion.
+Example 2: Limit range of Az motion to 90 - 45 degrees and El motion to 0-60 degrees. "90-45" means a moving area from 90 degrees, via 180, 270, 360 degrees to 45 degrees this will give a 315 degrees range of motion.
+`#define AZIMUTH_STARTING_POINT_DEFAULT 90`
   
-`#define AZ_MANUAL_ROTATE_CCW_LIMIT 135`
+`#define AZ_MANUAL_ROTATE_CCW_LIMIT 90`
 
-`#define AZ_MANUAL_ROTATE_CW_LIMIT 45`
+`#define AZ_MANUAL_ROTATE_CW_LIMIT 405 //360+45`
   
 `#define EL_MANUAL_ROTATE_DOWN_LIMIT 0`
 
 `#define EL_MANUAL_ROTATE_UP_LIMIT 60`
   
-Note: If using Az preset, this function will only work partly. Example: Antenna is pointing in 10 degrees and you want to turn it to 140 degrees. If using the Az presetfunction, the antenna will rotate CW and stop at 90 degrees. To get it working, you have to use the preset two times. First preset Az to at least 221, after finished running CCW, enter 140 as preset. Rotation will continue CCW, and stops at 140 degrees.
+Note: If using Az preset, this function will only work partly. Example: Antenna is pointing in 10 degrees and you want to turn it to 140 degrees. If using the Az presetfunction, the antenna will rotate CW and stop at 90 degrees. To get it working, you have to use the preset two times. First preset Az to something less than 220, after finished running CCW, enter 140 as preset. Rotation will continue CCW, and stops at 140 degrees.
