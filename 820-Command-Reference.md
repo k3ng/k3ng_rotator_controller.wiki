@@ -50,6 +50,7 @@ Backslash commands are available by default and are available regardless of acti
     \E                - initialize EEPROM
     \Fxx              - change I/O pin LOW, xx = pin number
     \Gxxxxxx          - set coordinates using grid square
+    \H                - Clear and redraw the LCD display
     \Ix[x][x]         - set az starting point
     \I                - display the current az starting point
     \Jx[x][x]         - set az rotation capability
