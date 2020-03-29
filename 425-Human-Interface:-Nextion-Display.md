@@ -42,7 +42,10 @@ Change Serial to whatever Arduino Serial port you're connecting the Nextion disp
 
 As of this writing, several HMI display definition files are being developed.
 
+* EVERYTHING - HORIZ - This has all objects that are currently supported by the Arduino rotator controller code.  It is the basis for all other versions.  This is used to keep Object IDs across different versions below consistent, and simplify Object ID mappings.  (See below for more on this.)
+
 * AZIMUTH_ONLY - HORIZ - This is a basic azimuth display with the display oriented horizontally
+
 
 
 # Creating or Customizing A Display 
