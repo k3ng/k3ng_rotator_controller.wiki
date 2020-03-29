@@ -23,9 +23,9 @@ If you are unfamiliar with Nextion displays, [this is an excellent tutorial](htt
     Change Serial to whatever Arduino Serial port you're connecting the Nextion display to (probably Serial1 or Serial2)
 
 
-2. Download and install the [Nextion Editor](https://nextion.itead.cc/).  Unfortunately there is no Mac OSX or Linux version.  I run it within Windows 10 on a VirtualBox virtual machine on a MacBook with no issues.
+2. Download and install the [Nextion Editor](https://nextion.itead.cc/).  Unfortunately there is no Mac OSX or Linux version.  I run it within Windows 10 on a VirtualBox virtual machine on a MacBook with no issues.  You can skip installing Nextion Editor if you want to use a pre-compiled TFT file and aren't going to customize your display (see next step).
 
-3. Select an HMI file, compile a TFT file, and install on your Nextion display.  This is covered in detail in [this tutorial](https://randomnerdtutorials.com/nextion-display-with-arduino-getting-started/).  Various pre-built HMI files which define the Nextion screen are in the Nextion_HMI_Files directory from the K3NG Arduino Rotator Controller GitHub [download](https://github.com/k3ng/k3ng_rotator_controller).
+3. Select an HMI file, compile a TFT file, and install on your Nextion display.  This is covered in detail in [this tutorial](https://randomnerdtutorials.com/nextion-display-with-arduino-getting-started/).  Various pre-built HMI files which define the Nextion screen are in the Nextion_HMI_Files directory from the K3NG Arduino Rotator Controller GitHub [download](https://github.com/k3ng/k3ng_rotator_controller).  The Nextion_HMI_Files directory also contains font .ZI files and pre-compiled TFT files.
 
 4. Uncomment this line in your features file and save (default file: [rotator_feature.h](https://github.com/k3ng/k3ng_rotator_controller/blob/master/k3ng_rotator_controller/rotator_features.h) )
 
@@ -44,10 +44,29 @@ As of this writing, several HMI display definition files are being developed.
 
 # Creating or Customizing A Display 
 
+You can create your own displays (HMI files and TFT files for upload to the Nextion hardware) or customize the existing HMI files to your liking.  To save time and effort, it's recommended that you customize one of the provided HMI files in the Nextion_HMI_Files directory as the objects in these display definitions are already mapped in the Arduino code.
 
+
+
+# User Contributions
+
+The provided HMI display definition files are examples, fully functional and usable in production.  However, there is so much more than can be done using the Nextion displays.  Creative radio artisans can undoubtedly more elaborate displays that other users may find useful.  If you create a customized display, please consider contributing it so others may benefit from it.  You will receive credit and kudos from your fellow radio artisans.
 
 # Debugging
 
+The Nextion library provides some rudimentary debugging.  
+
+Edit NexConfig.h in your Nextion library directory:
+
+    Uncomment line 27 as follows:
+    > #define DEBUG_SERIAL_ENABLE
+    
+    Uncomment line 32 as follows and change Serial to an unused serial port (like Serial1, Serial2, etc.):
+    > #define dbSerial Serial
+
+Then connect an FTDI friend or other TTL serial to USB device to the Arduino serial port specified above, and connect to a terminal program on your computer.
+
+As of this writing there is no debugging within the K3NG Arduino Rotator Controller Nextion display support code.
 
 # Notes
 
