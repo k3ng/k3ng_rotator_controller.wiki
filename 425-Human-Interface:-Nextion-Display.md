@@ -49,11 +49,29 @@ As of this writing, several HMI display definition files are being developed.
 
 You can create your own displays (HMI files and TFT files for upload to the Nextion hardware) or customize the existing HMI files to your liking.  To save time and effort, it's recommended that you customize one of the provided HMI files in the Nextion_HMI_Files directory as the objects in these display definitions are already mapped in the Arduino code.
 
+Each object in the Nextion display has three key identifiers:
 
+  Page ID
+  Object ID
+  Object Name
+
+The Arduino addresses each of the objects using these identifiers.  Events that occur in the Nextion display, like button presses are sent back to the Arduino, also using these identifiers.
+
+Mapping of the Nextion display objects is located in the rotator_nextion.h file.  Here are the defines for one object, the tStat textbox object which displays the rotator controller status:
+
+    #define NEXTION_OBJNAME_STATUS "tStat"
+    #define NEXTION_OBJID_STATUS 7
+    #define NEXTION_PAGE_STATUS 0
+
+The _OBJNAME_ define corresponds to the objname property of the Nextion display object.  The _OBJID_ define is the id property, and the _PAGE_ define is the display page the control appears on.  The first page is page 0.
+
+Unfortunately the current version of the Nextion Editor does not let you modify ObjectIDs.  This is a pain if you create an HMI file from scratch.  The ObjectIDs will be assigned sequentially, and whatever ObjectIDs are assigned by the editor need to be put in the rotator_nextion.h file, updating the _OBJID_ defines.
+
+The provided HMI files contain all of the objects that most users will ever want or need.  Presumably most users can use these files and change fonts, foreground and background colors, screen location, etc. to fit their needs and not have to create new objects and update ObjectID mappings.
 
 # User Contributions
 
-The provided HMI display definition files are examples, fully functional and usable in production.  However, there is so much more than can be done using the Nextion displays.  Creative radio artisans can undoubtedly more elaborate displays that other users may find useful.  If you create a customized display, please consider contributing it so others may benefit from it.  You will receive credit and kudos from your fellow radio artisans.
+The provided HMI display definition files are examples, fully functional and usable in production.  However, there is so much more than can be done using the Nextion displays, and it's difficult to satisfy everyone's needs.  Creative radio artisans can undoubtedly more elaborate displays that other users may find useful.  If you create a customized display, please consider contributing it so others may benefit from it.  You will receive credit and kudos from your fellow radio artisans.
 
 # Debugging
 
