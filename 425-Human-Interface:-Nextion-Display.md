@@ -10,13 +10,13 @@ If you are unfamiliar with Nextion displays, [this is an excellent tutorial](htt
 2. Edit NexConfig.h in your Nextion library directory:
 
     Comment out line 27 as follows:
-    > //#define DEBUG_SERIAL_ENABLE
+    ``//#define DEBUG_SERIAL_ENABLE
     
     Comment out line 32 as follows:
-    > //#define dbSerial Serial
+    ``//#define dbSerial Serial
 
     Edit line 37:
-    > #define nexSerial Serial
+    ``#define nexSerial Serial
 
     Change Serial to whatever Arduino Serial port you're connecting the Nextion display to (probably Serial1 or Serial2)
 
