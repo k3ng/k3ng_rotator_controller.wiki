@@ -11,16 +11,19 @@ If you are unfamiliar with Nextion displays, [this is an excellent tutorial](htt
 
 2. Edit NexConfig.h in your Nextion library directory:
 
-    Comment out line 27 as follows:
-    > //#define DEBUG_SERIAL_ENABLE
+Comment out line 27 as follows:
+
+    //#define DEBUG_SERIAL_ENABLE
     
-    Comment out line 32 as follows:
-    > //#define dbSerial Serial
+Comment out line 32 as follows:
 
-    Edit line 37:
-    >#define nexSerial Serial
+    //#define dbSerial Serial
 
-    Change Serial to whatever Arduino Serial port you're connecting the Nextion display to (probably Serial1 or Serial2)
+Edit line 37:
+
+    #define nexSerial Serial
+
+Change Serial to whatever Arduino Serial port you're connecting the Nextion display to (probably Serial1 or Serial2)
 
 
 2. Download and install the [Nextion Editor](https://nextion.itead.cc/).  Unfortunately there is no Mac OSX or Linux version.  I run it within Windows 10 on a VirtualBox virtual machine on a MacBook with no issues.  You can skip installing Nextion Editor if you want to use a pre-compiled TFT file and aren't going to customize your display (see next step).
@@ -29,7 +32,7 @@ If you are unfamiliar with Nextion displays, [this is an excellent tutorial](htt
 
 4. Uncomment this line in your features file and save (default file: [rotator_feature.h](https://github.com/k3ng/k3ng_rotator_controller/blob/master/k3ng_rotator_controller/rotator_features.h) )
 
->#define FEATURE_NEXTION_DISPLAY 
+    #define FEATURE_NEXTION_DISPLAY 
 
 5. Physically connect your Nextion display to the Arduino.  Be sure to use the correct Serial port and pair TX to RX and vice versa.  (The tutorial linked to above describes this.)
 
@@ -58,11 +61,13 @@ The Nextion library provides some rudimentary debugging.
 
 Edit NexConfig.h in your Nextion library directory:
 
-    Uncomment line 27 as follows:
-    > #define DEBUG_SERIAL_ENABLE
+Uncomment line 27 as follows:
+
+    #define DEBUG_SERIAL_ENABLE
     
-    Uncomment line 32 as follows and change Serial to an unused serial port (like Serial1, Serial2, etc.):
-    > #define dbSerial Serial
+Uncomment line 32 as follows and change Serial to an unused serial port (like Serial1, Serial2, etc.):
+
+    #define dbSerial Serial
 
 Then connect an FTDI friend or other TTL serial to USB device to the Arduino serial port specified above, and connect to a terminal program on your computer.
 
