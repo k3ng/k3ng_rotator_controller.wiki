@@ -46,6 +46,7 @@ As of this writing, several HMI display definition files are being developed.
 
 * AZIMUTH_ONLY - HORIZ - This is an azimuth only display with the display oriented horizontally
 
+![](https://user-images.githubusercontent.com/3332720/77953441-4a48be00-729b-11ea-89a7-f93239cf7eac.jpg)
 
 # Creating or Customizing A Display 
 
