@@ -28,7 +28,7 @@ Change Serial to whatever Arduino Serial port you're connecting the Nextion disp
 
 2. Download and install the [Nextion Editor](https://nextion.itead.cc/).  Unfortunately there is no Mac OSX or Linux version.  I run it within Windows 10 on a VirtualBox virtual machine on a MacBook with no issues.  You can skip installing Nextion Editor if you want to use a pre-compiled TFT file and aren't going to customize your display (see next step).
 
-3. Select an HMI file, compile a TFT file, and install on your Nextion display.  This is covered in detail in [this tutorial](https://randomnerdtutorials.com/nextion-display-with-arduino-getting-started/).  Various pre-built HMI files which define the Nextion screen are in the Nextion directory from the K3NG Arduino Rotator Controller GitHub [download](https://github.com/k3ng/k3ng_rotator_controller).  The Nextion_HMI_Files directory also contains font .ZI files and pre-compiled TFT files.
+3. Select an HMI file, compile a TFT file, and install on your Nextion display.  This is covered in detail in [this tutorial](https://randomnerdtutorials.com/nextion-display-with-arduino-getting-started/).  Various pre-built HMI files which define the Nextion screen are in the [Nextion](https://github.com/k3ng/k3ng_rotator_controller/tree/master/k3ng_rotator_controller/Nextion) directory from the K3NG Arduino Rotator Controller GitHub [download](https://github.com/k3ng/k3ng_rotator_controller).  The Nextion_HMI_Files directory also contains font .ZI files and pre-compiled TFT files.
 
 4. Uncomment this line in your features file and save (default file: [rotator_feature.h](https://github.com/k3ng/k3ng_rotator_controller/blob/master/k3ng_rotator_controller/rotator_features.h) )
 
