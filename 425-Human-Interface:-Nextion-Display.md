@@ -36,7 +36,7 @@ Change Serial to whatever Arduino Serial port you're connecting the Nextion disp
 
 5. Physically connect your Nextion display to the Arduino.  Be sure to use the correct Serial port and pair TX to RX and vice versa.  (The tutorial linked to above describes this.)
 
-6. Compile and upload the code to the Arduino.  Shortly after boot up the Nextion display should show "K3NG Rotator Controller" at the top of the screen.  If the display says "Display Uninitialized" something is obviously wrong.
+6. Compile and upload the code to the Arduino.  Shortly after boot up the Nextion display should show "K3NG Rotator Controller" at the top of the screen.  If the top of the screen is blank something is wrong (obviously).
 
 # HMI Files
 
@@ -46,7 +46,7 @@ As of this writing, several HMI display definition files are being developed.
 
 * AZIMUTH_ONLY - HORIZ - This is a basic azimuth display with the display oriented horizontally
 
-
+* EVERYTHING - HORIZ - This has support for azimuth and elevation and all controls currently implemented
 
 # Creating or Customizing A Display 
 
@@ -76,7 +76,7 @@ The provided HMI files contain all of the objects that most users will ever want
 
 The provided HMI display definition files are examples, fully functional and usable in production.  However, there is so much more than can be done using the Nextion displays, and it's difficult to satisfy everyone's needs.  Creative radio artisans can undoubtedly more elaborate displays that other users may find useful.  If you create a customized display, please consider contributing it so others may benefit from it.  You will receive credit and kudos from your fellow radio artisans.
 
-# Debugging
+# Debugging and Troubleshooting
 
 The Nextion library provides some rudimentary debugging.  
 
