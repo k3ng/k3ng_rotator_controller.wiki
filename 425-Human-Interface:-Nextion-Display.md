@@ -44,6 +44,8 @@ As of this writing, several HMI display definition files are being developed.
 
 * EVERYTHING - HORIZ - This has all objects that are currently supported by the Arduino rotator controller code.  It is the basis for all other versions.  This is used to keep Object IDs across different versions below consistent, and simplify Object ID mappings.  (See below for more on this.)  It will work for azimuth only systems, however the screen layout is not optimal as the up and down buttons disappear but still take up space.
 
+![](https://user-images.githubusercontent.com/3332720/77953530-749a7b80-729b-11ea-9f89-a469df7cdfd4.jpg)
+
 * AZIMUTH_ONLY - HORIZ - This is an azimuth only display with the display oriented horizontally
 
 ![](https://user-images.githubusercontent.com/3332720/77953441-4a48be00-729b-11ea-89a7-f93239cf7eac.jpg)
