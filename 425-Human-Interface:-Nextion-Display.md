@@ -46,7 +46,7 @@ As of this writing, several HMI display definition files are being developed.
 
 * AZIMUTH_ONLY - HORIZ - This is a basic azimuth display with the display oriented horizontally
 
-* EVERYTHING - HORIZ - This has support for azimuth and elevation and all controls currently implemented
+* EVERYTHING - HORIZ - This has support for azimuth and elevation and all controls currently implemented.  It will work for azimuth only systems, however the screen layout is not optimal as the up and down buttons disappear but still take up space.
 
 # Creating or Customizing A Display 
 
