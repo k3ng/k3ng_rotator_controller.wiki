@@ -27,14 +27,13 @@ Change Serial to whatever Arduino Serial port you're connecting the Nextion disp
 
 3. Change the following lines in NexHardware.cpp from:
 
-      dbSerialBegin(9600);
-      nexSerial.begin(9600);
+    dbSerialBegin(9600);
+    nexSerial.begin(9600);
 
-    To:
+To:
 
-      dbSerialBegin(115200);
-      nexSerial.begin(115200);  
-
+    dbSerialBegin(115200);
+    nexSerial.begin(115200);  
 
 
 4. Download and install the [Nextion Editor](https://nextion.itead.cc/).  Unfortunately there is no Mac OSX or Linux version.  I run it within Windows 10 on a VirtualBox virtual machine on a MacBook with no issues.  You can skip installing Nextion Editor if you want to use a pre-compiled TFT file and aren't going to customize your display (see next step).
