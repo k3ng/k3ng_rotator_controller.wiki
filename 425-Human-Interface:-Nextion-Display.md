@@ -28,6 +28,7 @@ Change Serial to whatever Arduino Serial port you're connecting the Nextion disp
 3. Change the following lines in NexHardware.cpp from:
 
 `dbSerialBegin(9600);`
+
 `nexSerial.begin(9600);`
 
 To:
