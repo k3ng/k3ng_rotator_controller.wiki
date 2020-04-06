@@ -25,30 +25,38 @@ Edit line 37:
 
 Change Serial to whatever Arduino Serial port you're connecting the Nextion display to (probably Serial1 or Serial2)
 
+3. Change the following lines in NexHardware.cpp from:
 
-2. Download and install the [Nextion Editor](https://nextion.itead.cc/).  Unfortunately there is no Mac OSX or Linux version.  I run it within Windows 10 on a VirtualBox virtual machine on a MacBook with no issues.  You can skip installing Nextion Editor if you want to use a pre-compiled TFT file and aren't going to customize your display (see next step).
+      dbSerialBegin(9600);
+      nexSerial.begin(9600);
 
-3. Select an HMI file, compile a TFT file, and install on your Nextion display.  This is covered in detail in [this tutorial](https://randomnerdtutorials.com/nextion-display-with-arduino-getting-started/).  Various pre-built HMI files which define the Nextion screen are in the [Nextion](https://github.com/k3ng/k3ng_rotator_controller/tree/master/k3ng_rotator_controller/Nextion) directory from the K3NG Arduino Rotator Controller GitHub [download](https://github.com/k3ng/k3ng_rotator_controller).  The Nextion_HMI_Files directory also contains font .ZI files and pre-compiled TFT files.
+    To:
 
-4. Uncomment this line in your features file and save (default file: [rotator_feature.h](https://github.com/k3ng/k3ng_rotator_controller/blob/master/k3ng_rotator_controller/rotator_features.h) )
+      dbSerialBegin(115200);
+      nexSerial.begin(115200);  
+
+
+
+4. Download and install the [Nextion Editor](https://nextion.itead.cc/).  Unfortunately there is no Mac OSX or Linux version.  I run it within Windows 10 on a VirtualBox virtual machine on a MacBook with no issues.  You can skip installing Nextion Editor if you want to use a pre-compiled TFT file and aren't going to customize your display (see next step).
+
+5. Select an HMI file, compile a TFT file, and install on your Nextion display.  This is covered in detail in [this tutorial](https://randomnerdtutorials.com/nextion-display-with-arduino-getting-started/).  Various pre-built HMI files which define the Nextion screen are in the [Nextion](https://github.com/k3ng/k3ng_rotator_controller/tree/master/k3ng_rotator_controller/Nextion) directory from the K3NG Arduino Rotator Controller GitHub [download](https://github.com/k3ng/k3ng_rotator_controller).  The Nextion_HMI_Files directory also contains font .ZI files and pre-compiled TFT files.
+
+6. Uncomment this line in your features file and save (default file: [rotator_feature.h](https://github.com/k3ng/k3ng_rotator_controller/blob/master/k3ng_rotator_controller/rotator_features.h) )
 
     #define FEATURE_NEXTION_DISPLAY 
 
-5. Physically connect your Nextion display to the Arduino.  Be sure to use the correct Serial port and pair TX to RX and vice versa.  (The tutorial linked to above describes this.)
+7. Physically connect your Nextion display to the Arduino.  Be sure to use the correct Serial port and pair TX to RX and vice versa.  (The tutorial linked to above describes this.)
 
-6. Compile and upload the code to the Arduino.  Shortly after boot up the Nextion display should show "K3NG Rotator Controller" at the top of the screen.  If the top of the screen is blank something is wrong (obviously).
+8. Compile and upload the code to the Arduino.  Shortly after boot up the Nextion display should show "K3NG Rotator Controller" at the top of the screen.  If the top of the screen is blank something is wrong (obviously).
 
 # HMI Files
 
-As of this writing, several HMI display definition files are being developed.
+As of this writing, one HMI display definition files is being developed.
 
-* EVERYTHING - HORIZ - This has all objects that are currently supported by the Arduino rotator controller code.  It is the basis for all other versions.  This is used to keep Object IDs across different versions below consistent, and simplify Object ID mappings.  (See below for more on this.)  It will work for azimuth only systems, however the screen layout is not optimal as the up and down buttons disappear but still take up space.
+* EVERYTHING - HORIZ - This has all objects that are currently supported by the Arduino rotator controller code and it will likely be the basis for all other versions.  This is used to keep Object IDs across different versions below consistent, and simplify Object ID mappings.  (See below for more on this.)  It will work for azimuth only systems, however the screen layout is not optimal as the up and down buttons disappear but still take up space.  Code is being worked on to optimize the screen layout for azimuth-only systems at runtime.
 
 ![](https://user-images.githubusercontent.com/3332720/77953530-749a7b80-729b-11ea-9f89-a469df7cdfd4.jpg)
 
-* AZIMUTH_ONLY - HORIZ - This is an azimuth only display with the display oriented horizontally
-
-![](https://user-images.githubusercontent.com/3332720/77953441-4a48be00-729b-11ea-89a7-f93239cf7eac.jpg)
 
 # Creating or Customizing A Display 
 
