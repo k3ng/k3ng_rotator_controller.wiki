@@ -59,6 +59,24 @@ As of this writing, one HMI display definition file is being developed.  This co
 
 This is under construction as an API is being developed to make this easier for mere mortals to customize and create displays.
 
+API Variables
+
+    vRCAPI      Text                  The Arduino Rotator Controller's API version
+    vAz         Text                  The real azimuth heading in degrees (0 - 360)
+    vSysCap     Integer, Bit Mapped   System Capabilities
+                                        Bit Values
+                                           GS_232A 1
+                                           GS_232B 2
+                                           EASYCOM 4
+                                           DCU_1 8
+                                           ELEVATION 16
+                                           CLOCK 32
+                                           GPS 64
+                                           MOON 128
+                                           SUN 256
+                                           RTC 512
+
+
 # User Contributions
 
 The provided HMI display definition files are examples, fully functional and usable in production.  However, there is so much more than can be done using the Nextion displays, and it's difficult to satisfy everyone's needs.  Creative radio artisans can undoubtedly more elaborate displays that other users may find useful.  If you create a customized display, please consider contributing it so others may benefit from it.  You will receive credit and kudos from your fellow radio artisans.
