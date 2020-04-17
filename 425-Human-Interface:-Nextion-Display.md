@@ -61,9 +61,11 @@ This is under construction as an API is being developed to make this easier for 
 
 API Variables
 
-    vRCAPI      Text                  The Arduino Rotator Controller's API version
-    vAz         Text                  The real azimuth heading in degrees (0 - 360)
-    vSysCap     Integer, Bit Mapped   System Capabilities
+    vRCAPIv     Integer               The Arduino Rotator Controller's API version
+    vAz         String[6]             The real azimuth heading in degrees (0 - 360)
+    vEl         String[6]             The elevation in degrees (0 - 180)
+    vClk        String[13]            The clock time
+    gSC         Integer, Bit Mapped   System Capabilities
                                         Bit Values
                                            GS_232A 1
                                            GS_232B 2
