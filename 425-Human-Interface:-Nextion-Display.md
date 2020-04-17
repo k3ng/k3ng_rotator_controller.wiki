@@ -51,36 +51,14 @@ To:
 
 # HMI Files
 
-As of this writing, one HMI display definition files is being developed.
-
-* EVERYTHING - HORIZ - This has all objects that are currently supported by the Arduino rotator controller code and it will likely be the basis for all other versions.  This is used to keep Object IDs across different versions below consistent, and simplify Object ID mappings.  (See below for more on this.)  It will work for azimuth only systems, however the screen layout is not optimal as the up and down buttons disappear but still take up space.  Code is being worked on to optimize the screen layout for azimuth-only systems at runtime.
+As of this writing, one HMI display definition file is being developed.  This contains the foundational API variables for building customized displays.
 
 ![](https://user-images.githubusercontent.com/3332720/77953530-749a7b80-729b-11ea-9f89-a469df7cdfd4.jpg)
 
 
 # Creating or Customizing A Display 
 
-You can create your own displays (HMI files and TFT files for upload to the Nextion hardware) or customize the existing HMI files to your liking.  To save time and effort, it's recommended that you customize one of the provided HMI files in the Nextion_HMI_Files directory as the objects in these display definitions are already mapped in the Arduino code.
-
-Each object in the Nextion display has three key identifiers:
-
-  Page ID
-  Object ID
-  Object Name
-
-The Arduino addresses each of the objects using these identifiers.  Events that occur in the Nextion display, like button presses are sent back to the Arduino, also using these identifiers.
-
-Mapping of the Nextion display objects is located in the rotator_nextion.h file.  Here are the defines for one object, the tStat textbox object which displays the rotator controller status:
-
-    #define NEXTION_OBJNAME_STATUS "tStat"
-    #define NEXTION_OBJID_STATUS 7
-    #define NEXTION_PAGE_STATUS 0
-
-The _OBJNAME_ define corresponds to the objname property of the Nextion display object.  The _OBJID_ define is the id property, and the _PAGE_ define is the display page the control appears on.  The first page is page 0.
-
-Unfortunately the current version of the Nextion Editor does not let you modify ObjectIDs.  This is a pain if you create an HMI file from scratch.  The ObjectIDs will be assigned sequentially, and whatever ObjectIDs are assigned by the editor need to be put in the rotator_nextion.h file, updating the _OBJID_ defines.
-
-The provided HMI files contain all of the objects that most users will ever want or need.  Presumably most users can use these files and change fonts, foreground and background colors, screen location, etc. to fit their needs and not have to create new objects and update ObjectID mappings.
+This is under construction as an API is being developed to make this easier for mere mortals to customize and create displays.
 
 # User Contributions
 
@@ -88,21 +66,10 @@ The provided HMI display definition files are examples, fully functional and usa
 
 # Debugging and Troubleshooting
 
-The Nextion library provides some rudimentary debugging.  
+Uncomment the following lines in rotator_debug_log_activation.h:
 
-Edit NexConfig.h in your Nextion library directory:
-
-Uncomment line 27 as follows:
-
-    #define DEBUG_SERIAL_ENABLE
-    
-Uncomment line 32 as follows and change Serial to an unused serial port (like Serial1, Serial2, etc.):
-
-    #define dbSerial Serial
-
-Then connect an FTDI friend or other TTL serial to USB device to the Arduino serial port specified above, and connect to a terminal program on your computer.
-
-As of this writing there is no debugging within the K3NG Arduino Rotator Controller Nextion display support code.
+`#define DEBUG_NEXTION_DISPLAY`
+`#define DEBUG_NEXTION_DISPLAY_SERIAL`
 
 # Notes
 
