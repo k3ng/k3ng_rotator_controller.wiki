@@ -65,6 +65,9 @@ API Variables
     vAz         String[6]             The real azimuth heading in degrees (0 - 360)
     vEl         String[6]             The elevation in degrees (0 - 180)
     vClk        String[13]            The clock time
+    vGPS        String[16]            GPS Status
+    vGrid       String[6]             Grid Locator
+    vCrd        String[25]            Coordinates
     gSC         Integer, Bit Mapped   System Capabilities
                                         Bit Values
                                            GS_232A 1
