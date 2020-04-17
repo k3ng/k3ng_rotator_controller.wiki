@@ -27,9 +27,8 @@ Change Serial to whatever Arduino Serial port you're connecting the Nextion disp
 
 3. Change the following lines in NexHardware.cpp from:
 
-`dbSerialBegin(9600);`
-
-`nexSerial.begin(9600);`
+    dbSerialBegin(9600);
+    nexSerial.begin(9600);
 
 To:
 
@@ -68,8 +67,8 @@ The provided HMI display definition files are examples, fully functional and usa
 
 Uncomment the following lines in rotator_debug_log_activation.h:
 
-`#define DEBUG_NEXTION_DISPLAY`
-`#define DEBUG_NEXTION_DISPLAY_SERIAL`
+    #define DEBUG_NEXTION_DISPLAY
+    #define DEBUG_NEXTION_DISPLAY_SERIAL
 
 # Notes
 
