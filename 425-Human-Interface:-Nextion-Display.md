@@ -46,18 +46,18 @@ To:
 
 7. Physically connect your Nextion display to the Arduino.  Be sure to use the correct Serial port and pair TX to RX and vice versa.  (The tutorial linked to above describes this.)
 
-8. Compile and upload the code to the Arduino.  Shortly after boot up the Nextion display should show "K3NG Rotator Controller" at the top of the screen.  If the top of the screen is blank something is wrong (obviously).
+8. Compile and upload the code to the Arduino.  Shortly after boot up the Nextion display should show a "K3NG Rotator Controller" splash screen and then go to the Main display page.
 
 # HMI Files
 
-As of this writing, one HMI display definition file is being developed.  This contains the foundational API variables for building customized displays.
+At of this writing, one HMI display definition file is being developed.  This contains the foundational API variables for building customized displays.
 
 ![](https://user-images.githubusercontent.com/3332720/77953530-749a7b80-729b-11ea-9f89-a469df7cdfd4.jpg)
 
 
 # Creating or Customizing A Display 
 
-This is under construction as an API is being developed to make this easier for mere mortals to customize and create displays.
+This is under construction as an API is being developed to make it easier for mere mortals to customize and create displays.
 
 Integration of the Nextion display is implemented via the use of several "API variables".  The BASE HMI file in the Github repository provides API variable definitions and a sample Nextion user interface implementation.  This HMI file can be used as is, or customized.  If a user wants to create a new Nextion HMI file, the variable definitions that are in the BASE HMI file API page, along with the global variables in Program.s (prefixed with a 'g'), should be copied to the new HMI file.  (If it is desired to create a new display definition, it's highly recommended and more convenient to use the BASE HMI file as a starting point and delete all the pages except for the API page.)
 
