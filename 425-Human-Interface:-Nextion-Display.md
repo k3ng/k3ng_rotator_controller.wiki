@@ -50,7 +50,7 @@ To:
 
 # HMI Files
 
-At of this writing, [one HMI display definition file is being developed](https://github.com/k3ng/k3ng_rotator_controller/tree/master/k3ng_rotator_controller/Nextion).  This contains the foundational API variables for building customized displays.
+As of this writing, [one HMI display definition file is being developed](https://github.com/k3ng/k3ng_rotator_controller/tree/master/k3ng_rotator_controller/Nextion).  This contains the foundational API variables for building customized displays.
 
 ![](https://user-images.githubusercontent.com/3332720/77953530-749a7b80-729b-11ea-9f89-a469df7cdfd4.jpg)
 
