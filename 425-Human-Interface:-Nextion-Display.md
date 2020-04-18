@@ -59,6 +59,8 @@ As of this writing, one HMI display definition file is being developed.  This co
 
 This is under construction as an API is being developed to make this easier for mere mortals to customize and create displays.
 
+Integration of the Nextion display is implemented via the use of several "API variables".  The BASE HMI file in the Github repository provides API variable definitions and a sample Nextion user interface implementation.  This HMI file can be used as is, or customized.  If a user wants to create a new Nextion HMI file, the variable definitions that are in the BASE HMI file API page, along with the global variables in Program.s (prefixed with a 'g'), should be copied to the new HMI file.  (If it is desired to create a new display definition, it's highly recommended and more convenient to use the BASE HMI file as a starting point and delete all the pages except for the API page.)
+
 API Variables
 
     vRCAPIv     Integer               The Arduino Rotator Controller's API version
@@ -68,7 +70,7 @@ API Variables
     vGPS        String[16]            GPS Status
     vGrid       String[6]             Grid Locator
     vCrd        String[25]            Coordinates
-    gSC         Integer, Bit Mapped   System Capabilities
+    gSC         Integer, Bit Mapped   System Capabilities  (variable definition is in Nextion Program.s)
                                         Bit Values
                                            GS_232A 1
                                            GS_232B 2
@@ -81,6 +83,17 @@ API Variables
                                            SUN 256
                                            RTC 512
 
+
+It is not necessary to copy all API variables to all display pages, however it's highly recommended.  The reason for this is that the Arduino Rotator Controller attempts to periodically update all API variables, regardless of what display page is active or what API variables exist on that page.  Attempts to update an API variable that doesn't existing on a page results in the Nextion display returning an error code back to the Arduino.  This is not a fatal event but creates additional unnecessary serial port traffic.
+
+Commands from the Nextion display to the Arduino Rotator Controller are accomplish through backslash commands.  Controls should use the Nextion prints and printh commands to send commands to the Arduino via the serial port.  Commands must be terminated with a carriage return (decimal 13 / 0x0D).  Here is sample Nextion code for implementing a CCW (rotate left) button:
+
+    prints "\\?RL",0
+    printh 0D
+
+This code would be placed in the Touch Press or Touch Release event of the button to send the serial data when the user interacts with the Nextion display button.
+
+https://github.com/k3ng/k3ng_rotator_controller/wiki/820-Command-Reference#backslash-commands[Backslash commands are documented here.](https://github.com/k3ng/k3ng_rotator_controller/wiki/820-Command-Reference#backslash-commands)
 
 # User Contributions
 
