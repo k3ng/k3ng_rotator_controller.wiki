@@ -86,6 +86,8 @@ API Variables
 
 It is not necessary to copy all API variables to all display pages, however it's highly recommended.  The reason for this is that the Arduino Rotator Controller attempts to periodically update all API variables, regardless of what display page is active or what API variables exist on that page.  Attempts to update an API variable that doesn't existing on a page results in the Nextion display returning an error code back to the Arduino.  This is not a fatal event but creates additional unnecessary serial port traffic.
 
+Currently the Arduino Rotator Controller does not trap and/or recognize error codes coming from the Nextion display.
+
 Commands from the Nextion display to the Arduino Rotator Controller are accomplish through backslash commands.  Controls should use the Nextion prints and printh commands to send commands to the Arduino via the serial port.  Commands must be terminated with a carriage return (decimal 13 / 0x0D).  Here is sample Nextion code for implementing a CCW (rotate left) button:
 
     prints "\\?RL",0
@@ -93,7 +95,9 @@ Commands from the Nextion display to the Arduino Rotator Controller are accompli
 
 This code would be placed in the Touch Press or Touch Release event of the button to send the serial data when the user interacts with the Nextion display button.
 
-https://github.com/k3ng/k3ng_rotator_controller/wiki/820-Command-Reference#backslash-commands[Backslash commands are documented here.](https://github.com/k3ng/k3ng_rotator_controller/wiki/820-Command-Reference#backslash-commands)
+[Backslash commands are documented here.](https://github.com/k3ng/k3ng_rotator_controller/wiki/820-Command-Reference#backslash-commands)
+
+The output from backslash commands which is normally displayed on the serial port (command line interface) of the Arduino Rotator Controller are currently not sent to the Nextion display via the serial port or any API variables.
 
 # User Contributions
 
@@ -104,15 +108,34 @@ The provided HMI display definition files are examples, fully functional and usa
 Uncomment the following lines in rotator_debug_log_activation.h:
 
     #define DEBUG_NEXTION_DISPLAY
-    #define DEBUG_NEXTION_DISPLAY_SERIAL
+    #define DEBUG_NEXTION_DISPLAY_SERIAL_SEND
+    #define DEBUG_NEXTION_DISPLAY_SERIAL_RECV
+
 
 # Notes
 
-Do not attempt to use this display with an Arduino Uno or Nano.  Just.  Don't.  You need a serial port dedicated to the Nextion display serial port, so it would be difficult from a hardware perspective to do.
+Do not attempt to use this display with an Arduino Uno or Nano.  Just.  Don't.  You need a serial port dedicated to the Nextion display serial port, so it would be difficult from a hardware perspective to do.  (SoftwareSerial is buuuuuugy.)  Also, the regular and extended backslash commands are required in the Rotator Controller.  These eat up a lot of memory.
 
 It is highly recommended to use an external 5 volt power supply to power your Nextion display.  Avoid using the Arduino 5 volt power, unless perhaps you're powering the Arduino with an external power supply and not just USB power.  (I haven't tried this, your mileage may vary, not responsible if you damage something.)
 
-The Nextion display can be used in parallel with an LCD display.  (Not sure why anyone would want to do this, but it can be done.)
+The Nextion display can be used in parallel with an LCD display.  Not sure why anyone would want to do this for a production system, but it can be put in place during Nextion display development to provide additional user feedback and help troubleshoot Nextion GUI issues.
 
+# Design Choices
+
+In case K3NG gets hit by a bus and someone wonders why certain design choices were made, here are some notes...
+
+* After three development iterations consuming a lot of time were done and lots of hair was pulled out, it was decided to forgo using the Nextion Arduino library.  The need to define each Nextion object the Arduino touches was maddening.  Having to link Nextion object IDs made creating an API so that users could easily create their own displays made things very klunky
+
+* I had problems with lost Nextion display events using the Nextion Arduino library.  After diving in the Nextion Arduino library code, I found what I think was the culprit.  When a command is sent from the Arduino to the Nextion unit using the library, the command send routine dumps any bytes sitting in the Arduino serial send buffer.  So if a Nextion display event occurs while a command is being sent by the Arduino to the Nextion unit, the event is lost.
+
+* I could not get the Nextion 'get' command to work via the serial port and ended up using prints.
+
+* The API variable objects in the Nextion unit are defined as local variables and placed on all pages.  I originally tried to implement these as global and kept them just in the API page, however I discovered that global variables cannot be written to by serial port commands unless the Nextion page containing them is currently displayed.  WHY????? They're global variables, for f---- sake.  Global variables defined in Program.s can be accessed via the serial port at any time, so some of the API variables are implemented there (these are prefixed with a 'g', rather than a 'v' like the local variable objects are).  However, I was not able to read a global variable defined in Program.s via the serial port.
+
+* The Nextion IDE doesn't let you change object IDs and if you delete an object it renumbers all the object IDs of objects created after the deleted object.  WHY?????  This is another reason trying to create a stable API that was easy for users to use was nearly impossible with the Nextion Arduino library.
+
+* I had a few instances where the Nextion IDE Debug simulation didn't match what the hardware would do in real life.  I didn't keep a list, but keep this in mind when you're developing a new display definition.  You're not crazy.  Some things that work as expected in the simulator won't work on your display.
+
+* Nextion documentation is hokey.
 
 
