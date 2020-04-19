@@ -128,11 +128,31 @@ API Variables
     
     vClk        String[13]            The clock time
 
+    gCS         Integer               Clock Status
+                                            FREE_RUNNING 0 
+                                            GPS_SYNC 1
+                                            RTC_SYNC 2
+                                            SLAVE_SYNC 3
+                                            SLAVE_SYNC_GPS 4  
+
     vGPS        String[16]            GPS Status
 
     vGrid       String[6]             Grid Locator
 
     vCrd        String[25]            Coordinates
+
+    gVS         Integer, Bit Mapped   Various States
+                                            Bit Values
+                                               brake_az_engaged 1  
+                                               brake_el_engaged 2   
+                                               az_request_queue_state
+                                                 IN_QUEUE 4
+                                                 IN_PROGRESS_TIMED 8
+                                                 IN_PROGRESS_TO_TARGET 16
+                                               el_request_queue_state
+                                                 IN_QUEUE 32
+                                                 IN_PROGRESS_TIMED 64
+                                                 IN_PROGRESS_TO_TARGET 128
 
     gSC         Integer, Bit Mapped   System Capabilities  (variable definition is in Nextion Program.s)
                                             Bit Values
