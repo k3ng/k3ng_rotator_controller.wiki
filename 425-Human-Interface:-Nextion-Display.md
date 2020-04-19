@@ -64,24 +64,85 @@ Integration of the Nextion display is implemented via the use of several "API va
 API Variables
 
     vRCAPIv     Integer               The Arduino Rotator Controller's API version
-    vAz         String[6]             The real azimuth heading in degrees (0 - 360)
+
+    vAz         String[6]             The real azimuth heading in degrees (0.00 - 360.00)
+
+    gAz         Integer               The real azimuth heading in degrees, integer (0 - 360, no decimal places)
+
+    gAzR        Integer               The raw azimuth heading in degrees, integer (0 - 450, no decimal places)
+
     vEl         String[6]             The elevation in degrees (0 - 180)
+
+    gEl         Integer               The elevation in degrees, integer (0 - 180, no decimal places)
+
+    gAOS        Integer               Azimuth overall status
+                                            NOT_DOING_ANYTHING 0
+                                            ROTATING_CW 1
+                                            ROTATING_CCW 2
+
+    gADS        Integer               Azimuth detailed status
+                                            IDLE 0
+                                            SLOW_START_CW 1
+                                            SLOW_START_CCW 2
+                                            NORMAL_CW 3
+                                            NORMAL_CCW 4
+                                            SLOW_DOWN_CW 5
+                                            SLOW_DOWN_CCW 6
+                                            INITIALIZE_SLOW_START_CW 7
+                                            INITIALIZE_SLOW_START_CCW 8
+                                            INITIALIZE_TIMED_SLOW_DOWN_CW 9
+                                            INITIALIZE_TIMED_SLOW_DOWN_CCW 10
+                                            TIMED_SLOW_DOWN_CW 11
+                                            TIMED_SLOW_DOWN_CCW 12
+                                            INITIALIZE_DIR_CHANGE_TO_CW 13
+                                            INITIALIZE_DIR_CHANGE_TO_CCW 14
+                                            INITIALIZE_NORMAL_CW 15
+                                            INITIALIZE_NORMAL_CCW 16
+
+    gEOS        Integer               Elevation overall status
+                                            NOT_DOING_ANYTHING 0                                            
+                                            ROTATING_UP 3
+                                            ROTATING_DOWN 4   
+
+    gEDS        Integer               Elevation detailed status
+                                            IDLE 0
+                                            SLOW_START_UP 1
+                                            SLOW_START_DOWN 2
+                                            NORMAL_UP 3
+                                            NORMAL_DOWN 4
+                                            SLOW_DOWN_DOWN 5
+                                            SLOW_DOWN_UP 6
+                                            INITIALIZE_SLOW_START_UP 7
+                                            INITIALIZE_SLOW_START_DOWN 8
+                                            INITIALIZE_TIMED_SLOW_DOWN_UP 9
+                                            INITIALIZE_TIMED_SLOW_DOWN_DOWN 10
+                                            TIMED_SLOW_DOWN_UP 11
+                                            TIMED_SLOW_DOWN_DOWN 12
+                                            INITIALIZE_DIR_CHANGE_TO_UP 13
+                                            INITIALIZE_DIR_CHANGE_TO_DOWN 14
+                                            INITIALIZE_NORMAL_UP 15
+                                            INITIALIZE_NORMAL_DOWN 16
+    
     vClk        String[13]            The clock time
+
     vGPS        String[16]            GPS Status
+
     vGrid       String[6]             Grid Locator
+
     vCrd        String[25]            Coordinates
+
     gSC         Integer, Bit Mapped   System Capabilities  (variable definition is in Nextion Program.s)
-                                        Bit Values
-                                           GS_232A 1
-                                           GS_232B 2
-                                           EASYCOM 4
-                                           DCU_1 8
-                                           ELEVATION 16
-                                           CLOCK 32
-                                           GPS 64
-                                           MOON 128
-                                           SUN 256
-                                           RTC 512
+                                            Bit Values
+                                               GS_232A 1
+                                               GS_232B 2
+                                               EASYCOM 4
+                                               DCU_1 8
+                                               ELEVATION 16
+                                               CLOCK 32
+                                               GPS 64
+                                               MOON 128
+                                               SUN 256
+                                               RTC 512                
 
 
 It is not necessary to copy all API variables to all display pages, however it's highly recommended.  The reason for this is that the Arduino Rotator Controller attempts to periodically update all API variables, regardless of what display page is active or what API variables exist on that page.  Attempts to update an API variable that doesn't existing on a page results in the Nextion display returning an error code back to the Arduino.  This is not a fatal event but creates additional unnecessary serial port traffic.
