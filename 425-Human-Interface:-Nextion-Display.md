@@ -67,13 +67,16 @@ API Variables
 
     vAz         String[6]             The real azimuth heading in degrees (0.00 - 360.00)
 
-    gAz         Integer               The real azimuth heading in degrees, integer (0 - 360, no decimal places)
+    gAz         Integer               The real azimuth heading in degrees, integer
+                                        (0 - 360, no decimal places)
 
-    gAzR        Integer               The raw azimuth heading in degrees, integer (0 - 450, no decimal places)
+    gAzR        Integer               The raw azimuth heading in degrees, integer
+                                        (0 - 450, no decimal places)
 
     vEl         String[6]             The elevation in degrees (0 - 180)
 
-    gEl         Integer               The elevation in degrees, integer (0 - 180, no decimal places)
+    gEl         Integer               The elevation in degrees, integer
+                                        (0 - 180, no decimal places)
 
     gAOS        Integer               Azimuth overall status
                                             NOT_DOING_ANYTHING 0
