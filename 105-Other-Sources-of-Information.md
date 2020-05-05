@@ -1,5 +1,7 @@
 Here are various places on the 'net authored by users which may give you ideas or help:
 
+The official place to obtain support for this project is the [Radio Artisan Groups.io group](https://groups.io/g/radioartisan).
+
 Additional information including "how to" videos, demonstrations, and new feature updates can be found on the [Radio Artisan YouTube Channel](https://www.youtube.com/channel/UC5o8UM1-heT5kJbwnJRkUYg).
 
 [TK5EP - K3NG Rotator via Ethernet](http://www.egloff.eu/index.php/en/la-technique/antennes/rotor-via-ethernet)
