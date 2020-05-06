@@ -7,46 +7,27 @@ If you are unfamiliar with Nextion displays, [this is an excellent tutorial](htt
 
 # Installation and Configuration
 
-1. Download the [Nextion Arduino Library](https://github.com/itead/ITEADLIB_Arduino_Nextion/archive/master.zip) and place in your Arduino libraries directory.  Unzip the downloaded .ZIP folder which should create an ITEADLIB-Arduino-Nextion-master folder.  Rename the folder from to ITEADLIB_Arduino_Nextion and move to your Arduino IDE installation libraries folder.  Restart your Arduino IDE.
+Please note that the Nextion Arduino library is not utilized by the Arduino Rotator Controller
 
-2. Edit NexConfig.h in your Nextion library directory:
+1. Download and install the [Nextion Editor](https://nextion.itead.cc/).  Unfortunately there is no Mac OSX or Linux version.  I run it within Windows 10 on a VirtualBox virtual machine on a MacBook with no issues.  You can skip installing Nextion Editor if you want to use a pre-compiled TFT file and aren't going to customize your display (see next step).
 
-Comment out line 27 as follows:
+2. Select an HMI file, compile a TFT file, and install on your Nextion display.  This is covered in detail in [this tutorial](https://randomnerdtutorials.com/nextion-display-with-arduino-getting-started/).  Various pre-built HMI files which define the Nextion screen are in the [Nextion](https://github.com/k3ng/k3ng_rotator_controller/tree/master/k3ng_rotator_controller/Nextion) directory from the K3NG Arduino Rotator Controller GitHub [download](https://github.com/k3ng/k3ng_rotator_controller).  The Nextion_HMI_Files directory also contains font .ZI files and pre-compiled TFT files.
 
-    //#define DEBUG_SERIAL_ENABLE
-    
-Comment out line 32 as follows:
+3. Uncomment this line in your features file and save (default file: [rotator_feature.h](https://github.com/k3ng/k3ng_rotator_controller/blob/master/k3ng_rotator_controller/rotator_features.h) )
 
-    //#define dbSerial Serial
+    #define FEATURE_NEXTION_DISPLAY
+ 
+4.  In your settings file, update this line to reflect the Arduino serial port you are going to connect your Nextion to:
 
-Edit line 37:
+    #define nexSerial Serial3
 
-    #define nexSerial Serial
+Note that this line should normally be set for 115200 baud:
 
-Change Serial to whatever Arduino Serial port you're connecting the Nextion display to (probably Serial1 or Serial2)
+    #define NEXTION_SERIAL_BAUD 115200  
 
-3. Change the following lines in NexHardware.cpp from:
+5. Physically connect your Nextion display to the Arduino.  Be sure to use the correct Serial port and pair TX to RX and vice versa.  (The tutorial linked to above describes this.)
 
-    dbSerialBegin(9600);
-    nexSerial.begin(9600);
-
-To:
-
-    dbSerialBegin(115200);
-    nexSerial.begin(115200);  
-
-
-4. Download and install the [Nextion Editor](https://nextion.itead.cc/).  Unfortunately there is no Mac OSX or Linux version.  I run it within Windows 10 on a VirtualBox virtual machine on a MacBook with no issues.  You can skip installing Nextion Editor if you want to use a pre-compiled TFT file and aren't going to customize your display (see next step).
-
-5. Select an HMI file, compile a TFT file, and install on your Nextion display.  This is covered in detail in [this tutorial](https://randomnerdtutorials.com/nextion-display-with-arduino-getting-started/).  Various pre-built HMI files which define the Nextion screen are in the [Nextion](https://github.com/k3ng/k3ng_rotator_controller/tree/master/k3ng_rotator_controller/Nextion) directory from the K3NG Arduino Rotator Controller GitHub [download](https://github.com/k3ng/k3ng_rotator_controller).  The Nextion_HMI_Files directory also contains font .ZI files and pre-compiled TFT files.
-
-6. Uncomment this line in your features file and save (default file: [rotator_feature.h](https://github.com/k3ng/k3ng_rotator_controller/blob/master/k3ng_rotator_controller/rotator_features.h) )
-
-    #define FEATURE_NEXTION_DISPLAY 
-
-7. Physically connect your Nextion display to the Arduino.  Be sure to use the correct Serial port and pair TX to RX and vice versa.  (The tutorial linked to above describes this.)
-
-8. Compile and upload the code to the Arduino.  Shortly after boot up the Nextion display should show a "K3NG Rotator Controller" splash screen and then go to the Main display page.
+6. Compile and upload the code to the Arduino.  Shortly after boot up the Nextion display should show a "K3NG Rotator Controller" splash screen and then go to the Main display page.
 
 # HMI Files
 
