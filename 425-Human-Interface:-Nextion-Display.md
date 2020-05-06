@@ -153,6 +153,16 @@ API Variables
                                                  IN_QUEUE 32
                                                  IN_PROGRESS_TIMED 64
                                                  IN_PROGRESS_TO_TARGET 128
+                                               park_status
+                                                 PARK_INITIATED 256
+                                                 PARKED 512
+                                               autocorrect_state_az
+                                                 AUTOCORRECT_WAITING_AZ 1024
+                                                 AUTOCORRECT_WATCHING_AZ 2048
+                                               autocorrect_state_el
+                                                 AUTOCORRECT_WAITING_AZ 4096
+                                                 AUTOCORRECT_WATCHING_AZ 8192
+                                               overlap_indicator 16384
 
     gSC         Integer, Bit Mapped   System Capabilities  (variable definition is in Nextion Program.s)
                                             Bit Values
