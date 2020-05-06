@@ -21,7 +21,7 @@ Please note that the Nextion Arduino library is not utilized by the Arduino Rota
 
     #define nexSerial Serial3
 
-Note that this line should normally be set for 115200 baud:
+  Note that this line should normally be set for 115200 baud:
 
     #define NEXTION_SERIAL_BAUD 115200  
 
