@@ -38,8 +38,6 @@ As of this writing, [one HMI display definition file is being developed](https:/
 
 # Creating or Customizing A Display 
 
-This is under construction as an API is being developed to make it easier for mere mortals to customize and create displays.
-
 Integration of the Nextion display is implemented via the use of several "API variables".  The BASE HMI file in the Github repository provides API variable definitions and a sample Nextion user interface implementation.  This HMI file can be used as is, or customized.  If a user wants to create a new Nextion HMI file, the variable definitions that are in the BASE HMI file API page, along with the global variables in Program.s (prefixed with a 'g'), should be copied to the new HMI file.  (If it is desired to create a new display definition, it's highly recommended and more convenient to use the BASE HMI file as a starting point and delete all the pages except for the API page.)
 
 API Variables
