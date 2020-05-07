@@ -44,6 +44,12 @@ API Variables
 
     vRCAPIv     Integer               The Arduino Rotator Controller's API version
 
+    vSS1        String[32]            Status String 1 - Most important status messages relating to rotation and targets
+
+    vSS2        String[16]            Status String 2 - Parking messages (More messages in the future potentially)
+
+    vSS3        String[16]            Status String 3 - Azimuth overlap and Parked messages  (More messages in the future potentially)
+
     vAz         String[6]             The real azimuth heading in degrees (0.00 - 360.00)
 
     gAz         Integer               The real azimuth heading in degrees, integer
