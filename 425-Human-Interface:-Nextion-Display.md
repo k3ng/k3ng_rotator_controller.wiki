@@ -160,8 +160,22 @@ API Variables
                                                GPS 64
                                                MOON 128
                                                SUN 256
-                                               RTC 512                
+                                               RTC 512  
+    
+    vMAS         String[6]             Moon Azimuth String
 
+    vMES         String[6]             Moon Elevation String          
+
+    vSAS         String[6]             Sun Azimuth String
+
+    vSES         String[6]             Sun Elevation String 
+
+    gMSS         Integer, Bit Mapped   Moon and Sun Status
+                                            Bit Values
+                                               moon_tracking_active 1
+                                               moon_visible 2
+                                               sun_tracking_active 4
+                                               sun_visible 8
 
 It is not necessary to copy all API variables to all display pages, however it's highly recommended.  The reason for this is that the Arduino Rotator Controller attempts to periodically update all API variables, regardless of what display page is active or what API variables exist on that page.  Attempts to update an API variable that doesn't existing on a page results in the Nextion display returning an error code back to the Arduino.  This is not a fatal event but creates additional unnecessary serial port traffic.
 
