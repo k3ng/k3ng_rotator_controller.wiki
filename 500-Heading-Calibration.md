@@ -1,24 +1,34 @@
-## Yaesu GS-232 Emulation
+## Potentiometer Sensors
 
-On the serial interface, issue the O command and manually rotate the rotator to full counter-clockwise 180 degrees and send a carriage return.  Then issue the F command and manually rotate the rotator to full clockwise (270 degrees on a 450 degree rotator, or 180 degrees on a 360 degree rotator) and send a carriage return.
+There are two methods to calibrate potentiometer sensors.
+
+### Yaesu GS-232 Emulation
+
+If you have the Yaesu GS-232 emulation activated, on the serial interface issue the O command and manually rotate the rotator to full counter-clockwise 180 degrees and send a carriage return.  Then issue the F command and manually rotate the rotator to full clockwise (270 degrees on a 450 degree rotator, or 180 degrees on a 360 degree rotator) and send a carriage return.
 
 The elevation can be calibrated similarly with the O2 and F2 commands at 0 degrees and 180 degrees, respectively.
 
 The calibration settings are written to non-volatile EEPROM memory.
 
-## Easycom Emulation
+### Extended Commands
 
-The Easycom protocol does not have calibration commands like the Yaesu protocol, therefore you must manually configure these settings at compile time:
+    \?AO                - azimuth full CCW calibration
+    \?AF                - azimuth full CW calibration
+    \?EO                - elevation full DOWN calibration
+    \?EF                - elevation full UP calibration
 
-`#define ANALOG_AZ_FULL_CCW 4`
 
-`#define ANALOG_AZ_FULL_CW 1009`
+### I2C Sensors
 
-`#define ANALOG_EL_0_DEGREES 2`
+    \Ax[xxx][.][xxxx]   - manually calibrate azimuth
+    \Bx[xxx][.][xxxx]   - manually calibrate elevation
 
-`#define ANALOG_EL_MAX_ELEVATION 1018`
 
-Another option is to compile with Yaesu GS-232 support, calibrate the unit, then recompile the code with Easycom support and upload it.
+### Rotary Encoder Sensros and Pulse Input
+
+    \Ax[x][x]           - manually calibrate azimuth
+    \Bx[x][x]           - manually calibrate elevation
+
 
 ## Calibration Tables
 
