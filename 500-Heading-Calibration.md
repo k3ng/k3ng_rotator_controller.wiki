@@ -17,14 +17,15 @@ The calibration settings are written to non-volatile EEPROM memory.
     \?EO                - elevation full DOWN calibration
     \?EF                - elevation full UP calibration
 
+The \A and \B commands can also be used to calibrate potentiometer sensors, however the proper and best way is to use the commands above.
 
-### I2C Sensors
+## I2C Sensors
 
     \Ax[xxx][.][xxxx]   - manually calibrate azimuth
     \Bx[xxx][.][xxxx]   - manually calibrate elevation
 
 
-### Rotary Encoder Sensros and Pulse Input
+## Rotary Encoder Sensros and Pulse Input
 
     \Ax[x][x]           - manually calibrate azimuth
     \Bx[x][x]           - manually calibrate elevation
@@ -44,13 +45,6 @@ If you have an azimuth or elevation sensor that is not linear and requires a cal
 
 To enable it, activate `FEATURE_AZIMUTH_CORRECTION` and/or `FEATURE_ELEVATION_CORRECTION` and configure the arrays above.  The from array is for the values coming from the sensor, and the to values are what you want to translate the values to.  Values that are between from values are extrapolated so there is no need to fill the arrays with every possible value, just end points and a reasonable number of points in between, depending on how nonlinear your sensor is and how much accuracy is needed.  Note that you must have an equal number of members in each from and to array.  The azimuth and elevation correction features apply to any sensor when activated.
 
-## Manual Heading Calibration
-
-The azimuth and elevation can be manually calibrated using the \A and \B commands, respectively. For example, to calibrate the azimuth:
-
-\A175.3
-
-This feature is not intended to be a replacement for calibration using the Yaesu GS-232 emulation O and F commands for the potentiometer sensors, but is intended for tweaking of calibration during a session.  For sensors like rotary encoders without a Z pulse and pulse inputs where the position is not absolute (not deterministically known at power up), the \A and \B commands may often needed to maintain accuracy.
 
 ## Heading Calibration for Incremental Shaft Encoders with Z Pulse
 
