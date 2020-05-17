@@ -45,6 +45,7 @@ If you have an azimuth or elevation sensor that is not linear and requires a cal
 
 To enable it, activate `FEATURE_AZIMUTH_CORRECTION` and/or `FEATURE_ELEVATION_CORRECTION` and configure the arrays above.  The from array is for the values coming from the sensor, and the to values are what you want to translate the values to.  Values that are between from values are extrapolated so there is no need to fill the arrays with every possible value, just end points and a reasonable number of points in between, depending on how nonlinear your sensor is and how much accuracy is needed.  Note that you must have an equal number of members in each from and to array.  The azimuth and elevation correction features apply to any sensor when activated.
 
+Calibration tables should not be used in place of the calibration commands above.  The calibration table functionality is designed to correct non-linearities in the sensor range.  This manifests itself as headings that are correct at the full clockwise and counter-clockwise positions, or fully down and fully up positions, but is inaccurate at points in between.
 
 ## Heading Calibration for Incremental Shaft Encoders with Z Pulse
 
