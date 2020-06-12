@@ -37,6 +37,11 @@
     SA             - Stop azimuth movement
     SE             - Stop elevation rotation
 
+# DCU 1 Commands (As implemented in this rotator controller)
+
+    AP1###         - Set azimuth target,  ### = 0 to 359
+    AM1            - Execute rotation
+
 # Backslash Commands
 
 Backslash commands are available by default and are available regardless of activation of Yaesu or Easycom commands.
