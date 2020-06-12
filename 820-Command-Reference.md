@@ -27,15 +27,17 @@
 # Easycom Commands
 
     AZ             - (No Parameters) Read azimuth
-    AZ [xx]x[.xxx] - Initiate azimuth rotation to a heading	
+    AZ[xx]x[.xxx] - Initiate azimuth rotation to a heading	
     EL             - (No Parameters) Read elevation
-    EL [xx]x[.xxx] - Initiate elevation rotation to a heading
+    EL[xx]x[.xxx] - Initiate elevation rotation to a heading
     ML             - Move Left (CCW)
     MR             - Move Right (CW)
     MU             - Move Up
     MD             - Move Down
     SA             - Stop azimuth movement
     SE             - Stop elevation rotation
+
+    Note that Easycom commands are executed upon receiving a space or carriage return
 
 # DCU 1 Commands (As implemented in this rotator controller)
 
