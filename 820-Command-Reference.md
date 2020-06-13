@@ -44,8 +44,13 @@
 
 # DCU 1 Commands (As implemented in this rotator controller)
 
-    AP1###         - Set azimuth target,  ### = 0 to 359
-    AM1            - Execute rotation
+    AP1###;         - Set azimuth target,  ### = 0 to 359
+    AP1###<cr>      - Rotate to azimuth target,  ### = 0 to 359
+    AM1;            - Execute rotation target that was set with AP1###; command
+    AM1<cr>         - Execute rotation target that was set with AP1###; command
+    AI1;            - Report azimuth in ";###" format
+    AI1<cr>         - Report azimuth in ";###" format
+    ;               - (Semicolon with no other characters before it) Stop rotation
 
 # Backslash Commands
 
