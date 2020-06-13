@@ -26,10 +26,10 @@
     H              - Help
 # Easycom Commands
 
-    AZ             - (No Parameters) Read azimuth
-    AZ[xx]x[.xxx] - Initiate azimuth rotation to a heading	
-    EL             - (No Parameters) Read elevation
-    EL[xx]x[.xxx] - Initiate elevation rotation to a heading
+    AZ             - Read azimuth
+    AZ[xx]x.x      - Initiate azimuth rotation to a heading	
+    EL             - Read elevation
+    EL[xx]x.x      - Initiate elevation rotation to a heading
     ML             - Move Left (CCW)
     MR             - Move Right (CW)
     MU             - Move Up
@@ -38,6 +38,8 @@
     SE             - Stop elevation rotation
 
     Note that Easycom commands are executed upon receiving a space or carriage return
+
+    ([Easycom Command Reference](https://www.qsl.net/dh1ngp/onlinehelpft100/Rotator_control_with_Easycomm.htm))
 
 # DCU 1 Commands (As implemented in this rotator controller)
 
