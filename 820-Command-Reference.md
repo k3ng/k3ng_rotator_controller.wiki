@@ -38,7 +38,7 @@
     SA             - Stop azimuth movement
     SE             - Stop elevation rotation
 
- Note that Easycom commands are executed upon receiving a space or carriage return
+ Note that Easycom commands are executed upon receiving a space, carriage return, or line feed
 
 [Easycom Command Reference](https://www.qsl.net/dh1ngp/onlinehelpft100/Rotator_control_with_Easycomm.htm)
 
