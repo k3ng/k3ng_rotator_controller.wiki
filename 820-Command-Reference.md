@@ -42,7 +42,7 @@
 
 [Easycom Command Reference](https://www.qsl.net/dh1ngp/onlinehelpft100/Rotator_control_with_Easycomm.htm)
 
-# DCU 1 Commands (As implemented in this rotator controller)
+# DCU-1 Commands
 
     AP1###;         - Set azimuth target,  ### = 0 to 359
     AP1###<cr>      - Rotate to azimuth target,  ### = 0 to 359
