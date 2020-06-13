@@ -39,7 +39,7 @@
 
     Note that Easycom commands are executed upon receiving a space or carriage return
 
-    ([Easycom Command Reference](https://www.qsl.net/dh1ngp/onlinehelpft100/Rotator_control_with_Easycomm.htm))
+    [Easycom Command Reference](https://www.qsl.net/dh1ngp/onlinehelpft100/Rotator_control_with_Easycomm.htm)
 
 # DCU 1 Commands (As implemented in this rotator controller)
 
