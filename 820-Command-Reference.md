@@ -129,7 +129,7 @@ Backslash commands are available by default and are available regardless of acti
     \?EF                - elevation full UP calibration
     \?CV                - query code version
 
-### Extend Command Responses
+### Extended Command Responses
 
     \!OKxx[]            - response to command sent: valid command
     \!??xx[]            - response to command sent: error
