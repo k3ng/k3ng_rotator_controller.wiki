@@ -92,7 +92,7 @@ Backslash commands are available by default and are available regardless of acti
     \Z                  - suspend automatic remote commands
     \+                  - azimuth LCD display mode switch: normal, raw degrees, +overlap
 
-    Extended Commands
+## Extended Commands
 
     (Commands below are disabled if compiling with OPTION_SAVE_MEMORY_EXCLUDE_EXTENDED_COMMANDS)
 
@@ -128,5 +128,8 @@ Backslash commands are available by default and are available regardless of acti
     \?EO                - elevation full DOWN calibration
     \?EF                - elevation full UP calibration
     \?CV                - query code version
+
+### Extend Command Responses
+
     \!OKxx[]            - response to command sent: valid command
     \!??xx[]            - response to command sent: error
