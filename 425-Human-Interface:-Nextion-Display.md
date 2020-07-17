@@ -4,6 +4,9 @@ The K3NG Arduino Rotator Controller support Nextion displays.  As of this writin
 
 If you are unfamiliar with Nextion displays, [this is an excellent tutorial](https://randomnerdtutorials.com/nextion-display-with-arduino-getting-started/) on using them with Arduinos.  Some of the steps below are covered in more detail in this tutorial.
 
+_Update 2020-07-17: Adam, VK4GHZ is going to be leading Nextion display development going forward, Goody, K3NG, is going to continue maintaining and enhancing the API described below.  More details soon._
+
+_https://vk4ghz.com/k3ng-rotator-controller-nextion-development/_
 
 # Installation and Configuration
 
