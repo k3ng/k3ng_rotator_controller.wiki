@@ -27,10 +27,10 @@ Please note that the Nextion Arduino library is not utilized by the Arduino Rota
 
 5. Physically connect your Nextion display to the Arduino.  Using the wiring harness supplied with the Nextion display:
 
-Red: +5V
-Black: Ground
-Yellow: Serial TX on the Arduino (Settings file defaults to Serial3, so pin TX3)
-Blue: Serial TX on the Arduino (Settings file defaults to Serial3, so pin RX3)
+`Red: +5V`
+`Black: Ground`
+`Yellow: Serial TX on the Arduino (Settings file defaults to Serial3, so pin TX3)`
+`Blue: Serial TX on the Arduino (Settings file defaults to Serial3, so pin RX3)`
 
 6. Compile and upload the code to the Arduino.  Shortly after boot up the Nextion display should show a "K3NG Rotator Controller" splash screen and then go to the Main display page.
 
