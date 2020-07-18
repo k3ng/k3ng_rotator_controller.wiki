@@ -101,6 +101,8 @@ Backslash commands are available by default and are available regardless of acti
     \?AWxxyyy           - analog pin write; xx = pin #, yyy = value to write (0 - 255)
     \?AZ                - query azimuth
     \?CL                - read clock
+    \?CGxxxx[xx]        - convert grid to coordinates
+    \?CCxxxxx yyyyy     - convert coordinates to grid xxxxx = latitude, yyyyy = longitude
     \?DLxx              - digital pin write low; xx = pin #
     \?DHxx              - digital pin write high; xx = pin # 
     \?DIxx              - digital pin initialize as input; xx = pin #
@@ -117,6 +119,7 @@ Backslash commands are available by default and are available regardless of acti
     \?PG                - ping remote
     \?RD                - rotate down
     \?RC                - read coordinates
+    \?RG                - read grid square
     \?RL                - rotate left
     \?RR                - rotate right
     \?RU                - rotate up
