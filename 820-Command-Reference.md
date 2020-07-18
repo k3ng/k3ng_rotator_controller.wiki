@@ -100,6 +100,8 @@ Backslash commands are available by default and are available regardless of acti
     \?AS                - query azimuth rotation status
     \?AWxxyyy           - analog pin write; xx = pin #, yyy = value to write (0 - 255)
     \?AZ                - query azimuth
+    \?BCxxxxx yyyyy     - calculate bearing to coordinate target xxxxx = latitude, yyyyy = longitude
+    \?BGxxxx[xx]        - calculate bearing to grid target
     \?CL                - read clock
     \?CGxxxx[xx]        - convert grid to coordinates
     \?CCxxxxx yyyyy     - convert coordinates to grid xxxxx = latitude, yyyyy = longitude
@@ -114,6 +116,8 @@ Backslash commands are available by default and are available regardless of acti
     \?ES                - query elevation rotation status
     \?GAx[x][x][.x][x]  - go to AZ xxx.x
     \?GEx[x][x][.x][x]  - go to EL
+    \?GCxxxxx yyyyy     - go to coordinate target xxxxx = latitude, yyyyy = longitude (rotate azimuth)
+    \?GTxxxx[xx]        - go to grid target (rotate azimuth) 
     \?GS                - query GPS sync status
     \?NTxx              - no tone; xx = pin #
     \?PG                - ping remote
