@@ -131,6 +131,7 @@ API Variables
                                             RTC_SYNC 2
                                             SLAVE_SYNC 3
                                             SLAVE_SYNC_GPS 4  
+                                            NOT_PROVISIONED 255
 
     vGPS        String[16]            GPS Status
 
