@@ -75,6 +75,10 @@ API Variables
     gEl         Integer               The elevation in degrees, integer
                                         (0 - 180, no decimal places)
 
+    gX          Integer               Heading Cartesian coordinates - X (0,0 is upper left; 180,180 is lower right)
+
+    gY          Integer               Heading Cartesian coordinates - Y
+
     gAOS        Integer               Azimuth overall status
                                             NOT_DOING_ANYTHING 0
                                             ROTATING_CW 1
