@@ -39,4 +39,7 @@ _This is under construction (Goody, K3NG 2020.07.25)_
     \$xxxxxxx           - change current satellite (xxxxxx = satellite name in stored TLE file)
 
 
+Room to store about 27 satellite TLEs on Arduino Mega with 4K of local variable space free
+
+
 
