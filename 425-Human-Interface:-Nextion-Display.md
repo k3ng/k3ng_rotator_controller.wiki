@@ -178,6 +178,7 @@ API Variables
                                                MOON 128
                                                SUN 256
                                                RTC 512  
+                                               SATELLITE 1024
     
     vMAS         String[6]             Moon Azimuth String
 
