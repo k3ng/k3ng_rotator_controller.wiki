@@ -10,9 +10,14 @@ _This is under construction (Goody, K3NG 2020.07.25)_
 ## LCD Display
 
       OPTION_DISPLAY_SATELLITE_TRACKING_CONTINUOUSLY
+      
+      OPTION_DISPLAY_SATELLITE_TRACKING_ALTERNATING - LCD display one line that alternates current satellite az/el, AOS date/time, and AOS az/le 
+
       OPTION_DISPLAY_MOON_OR_SUN_OR_SAT_TRACKING_CONDITIONAL
 
-      Setting LCD_MOON_OR_SUN_TRACKING_CONDITIONAL_ROW
+      #define LCD_MOON_OR_SUN_OR_SAT_TRACKING_CONDITIONAL_ROW 4 
+      #define OPTION_DISPLAY_SATELLITE_TRACKING_ALTERNATING_TIME_MS 5000
+      #define LCD_DISPLAY_SATELLITE_VISIBLE_NOT_TRACKED_CHAR "~"
 
 
 # Settings
@@ -37,7 +42,7 @@ _This is under construction (Goody, K3NG 2020.07.25)_
     \@                  - print satellite TLE file area from eeprom
     \#                  - load satellite Keplarian elements file into eeprom
     \$xxxxxxx           - change current satellite (xxxxxx = satellite name in stored TLE file)
-
+    \%x[x][x]           - print next x passes of the current satellite (defaults to one with no parm)
 
 Room to store about 27 satellite TLEs on Arduino Mega with 4K of local variable space free
 
