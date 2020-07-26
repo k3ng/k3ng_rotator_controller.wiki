@@ -93,8 +93,10 @@ Backslash commands are available by default and are available regardless of acti
     \+                  - azimuth LCD display mode switch: normal, raw degrees, +overlap
     \~                  - satellite tracking status
     \^x                 - activate or deactivate satellite tracking (x: 0 = deactivate, 1 = activate)
-    TBD                 - load satellite Keplarian elements
-    TBD                 - change current satellite
+    \!                  - erase satellite TLE file area in eeprom
+    \@                  - print satellite TLE file area from eeprom
+    \#                  - load satellite Keplarian elements file into eeprom
+    \$xxxxxxx           - change current satellite (xxxxxx = satellite name in stored TLE file)
 
 ## Extended Commands
 
