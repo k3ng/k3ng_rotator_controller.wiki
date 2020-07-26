@@ -142,6 +142,8 @@ API Variables
     vGrid       String[6]             Grid Locator
 
     vCrd        String[25]            Coordinates
+   
+    gGF         Integer               GPS fix age in mS
 
     gVS         Integer, Bit Mapped   Various States
                                             Bit Values
@@ -188,12 +190,25 @@ API Variables
 
     vSES         String[6]             Sun Elevation String 
 
-    gMSS         Integer, Bit Mapped   Moon and Sun Status
+    vSAT         String[16]            Current Satellite Name
+
+    vTAS         String[6]             Satellite Azimuth String
+
+    vTES         String[6]             Satellite Elevation String 
+
+    vTLA         String[7]             Satellite Latitude String
+
+    vTLO         String[7]             Satellite Longitude String
+
+    gMSS         Integer, Bit Mapped   Moon, Sun, and Satellite Status
                                             Bit Values
                                                moon_tracking_active 1
                                                moon_visible 2
                                                sun_tracking_active 4
                                                sun_visible 8
+                                               satellite_tracking_active 16
+                                               satellite_visible 32
+
     gDP          Integer               Number of decimal places used in various heading variables (set by DISPLAY_DECIMAL_PLACES)
 
     vConResult   String                Result of backslash commands sent to the Arduino
