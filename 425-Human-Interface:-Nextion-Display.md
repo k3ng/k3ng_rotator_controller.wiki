@@ -196,6 +196,8 @@ API Variables
                                                sun_visible 8
     gDP          Integer               Number of decimal places used in various heading variables (set by DISPLAY_DECIMAL_PLACES)
 
+    vConResult   String                Result of backslash commands sent to the Arduino
+
 It is not necessary to copy all API variables to all display pages, however it's highly recommended.  The reason for this is that the Arduino Rotator Controller attempts to periodically update all API variables, regardless of what display page is active or what API variables exist on that page.  Attempts to update an API variable that doesn't existing on a page results in the Nextion display returning an error code back to the Arduino.  This is not a fatal event but creates additional unnecessary serial port traffic.
 
 Currently the Arduino Rotator Controller does not trap and/or recognize error codes coming from the Nextion display.
@@ -209,7 +211,7 @@ This code would be placed in the Touch Press or Touch Release event of the butto
 
 [Backslash commands are documented here.](https://github.com/k3ng/k3ng_rotator_controller/wiki/820-Command-Reference#backslash-commands)
 
-The output from backslash commands which is normally displayed on the serial port (command line interface) of the Arduino Rotator Controller are currently not sent to the Nextion display via the serial port or any API variables.
+The output from backslash commands is returned immediately via the vConResult string API variable.
 
 # User Contributions
 
