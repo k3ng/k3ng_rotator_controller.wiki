@@ -43,8 +43,9 @@ _This is under construction (Goody, K3NG 2020.07.25)_
     \#                  - load satellite Keplarian elements file into eeprom
     \$xxxxxxx           - change current satellite (xxxxxx = satellite name in stored TLE file)
     \%x[x][x]           - print next x passes of the current satellite (defaults to one with no parm)
+    \|                  - list satellites available for tracking
 
-Room to store about 27 satellite TLEs on Arduino Mega with 4K of local variable space free
+Room to store about 34 satellite TLEs on Arduino Mega with 4K of local variable space free
 
 
 
