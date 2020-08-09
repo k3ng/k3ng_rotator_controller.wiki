@@ -214,30 +214,8 @@ API Variables
 
     vALI         String[13]            Satellite AOS/LOS In String (Examples: "AOS in 1d13h","LOS in 30m12s","LOS in 5s")
 
-    vS1          String[15]            Satellite #1 in Stored TLEs 
+    vS1-vS34     String[15]            Satellite #x in Stored TLEs (x = 1 to 34, 34 variables total)
                                        (Sample Data: "AO-07" Available for tracking with \$ command.  Example Cmd: "\$AO-070x0D" )
-
-    vS2          String[15]            Satellite #2 in Stored TLEs
-
-    vS3          String[15]            Satellite #3 in Stored TLEs
-
-    vS4          String[15]            Satellite #4 in Stored TLEs
-
-    vS5          String[15]            Satellite #5 in Stored TLEs
-
-    vS6          String[15]            Satellite #6 in Stored TLEs
-
-    vS7          String[15]            Satellite #7 in Stored TLEs
-
-    vS8          String[15]            Satellite #8 in Stored TLEs
-
-    vS9          String[15]            Satellite #9 in Stored TLEs
-
-    vS10          String[15]            Satellite #10 in Stored TLEs
-
-    vS11          String[15]            Satellite #11 in Stored TLEs
-
-    vS12          String[15]            Satellite #12 in Stored TLEs
 
     gMSS         Integer, Bit Mapped   Moon, Sun, and Satellite Status
                                             Bit Values
