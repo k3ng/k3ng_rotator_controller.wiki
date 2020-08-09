@@ -1,6 +1,6 @@
 # Introduction
 
-_This is under construction (Goody, K3NG 2020.07.25)_
+_This is under construction (Goody, K3NG 2020.08.09)_
 
 # Features and Related Options
 
