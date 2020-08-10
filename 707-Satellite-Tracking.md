@@ -41,6 +41,9 @@ _This is under construction (Goody, K3NG 2020.08.09)_
     \!                  - erase satellite TLE file area in eeprom
     \@                  - print satellite TLE file area from eeprom
     \#                  - load satellite Keplarian elements file into eeprom
+                          DO NOT USE the Arduino IDE Serial Monitor or Termite terminal program (maybe others).  They strip carriage returns
+                          and line feeds from pasted text.  You can use PuTTY on Windows, and on Mac/Linux you can use the 'screen' command line program.
+
     \$xxxxxxx           - change current satellite (xxxxxx = satellite name in stored TLE file)
     \%x[x][x]           - print next x passes of the current satellite (defaults to one with no parm)
     \|                  - list satellites available for tracking
