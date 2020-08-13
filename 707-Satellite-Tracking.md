@@ -51,5 +51,35 @@ _This is under construction (Goody, K3NG 2020.08.09)_
 
 Room to store about 34 satellite TLEs on Arduino Mega with 4K of local variable space free
 
+# Script to Pull TLEs Automagically
+
+    #!/bin/sh
+    rm nasabare.txt
+    wget https://www.amsat.org/tle/current/nasabare.txt
+    grep -A 2 AO-07 nasabare.txt > tles.txt
+    grep -A 2 AO-27 nasabare.txt >> tles.txt
+    grep -A 2 AO-73 nasabare.txt >> tles.txt
+    grep -A 2 AO-91 nasabare.txt >> tles.txt
+    grep -A 2 AO-92 nasabare.txt >> tles.txt
+    grep -A 2 AO-95 nasabare.txt >> tles.txt
+    grep -A 2 ISS nasabare.txt >> tles.txt
+    grep -A 2 Max nasabare.txt >> tles.txt
+    grep -A 2 FO-29 nasabare.txt >> tles.txt
+    grep -A 2 NO-44 nasabare.txt >> tles.txt
+    grep -A 2 RS-44 nasabare.txt >> tles.txt
+    grep -A 2 CAS-4A nasabare.txt >> tles.txt
+    grep -A 2 CAS-4B nasabare.txt >> tles.txt
+    grep -A 2 SO-50 nasabare.txt >> tles.txt
+    grep -A 2 IO-86 nasabare.txt >> tles.txt
+    grep -A 2 EO-88 nasabare.txt >> tles.txt
+    grep -A 2 PO-101 nasabare.txt >> tles.txt
+    grep -A 2 XW-2A nasabare.txt >> tles.txt
+    grep -A 2 XW-2C nasabare.txt >> tles.txt
+    grep -A 2 XW-2C nasabare.txt >> tles.txt
+    grep -A 2 XW-2D nasabare.txt >> tles.txt
+    grep -A 2 XW-2E nasabare.txt >> tles.txt
+    grep -A 2 XW-2F nasabare.txt >> tles.txt
+    cat tles.txt
+
 
 
