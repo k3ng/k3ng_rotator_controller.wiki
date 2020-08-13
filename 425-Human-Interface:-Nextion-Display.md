@@ -58,9 +58,9 @@ API Variables
 
     vSS1        String[32]            Status String 1 - Most important status messages relating to rotation and targets
 
-    vSS2        String[16]            Status String 2 - Parking messages (More messages in the future potentially)
+    vSS2        String[16]            Status String 2 - Parking, Parked, Overlap messages
 
-    vSS3        String[16]            Status String 3 - Azimuth overlap and Parked messages  (More messages in the future potentially)
+    vSS3        String[16]            Status String 3 - Deprecated as of version 2020.08.12.01
 
     vAz         String[6]             The real azimuth heading in degrees (0.00 - 360.00)
 
@@ -181,6 +181,12 @@ API Variables
                                                SUN 256
                                                RTC 512  
                                                SATELLITE 1024
+                                               ENGLISH 2048
+                                               SPANISH 4096
+                                               CZECH 8192
+                                               PORTUGUESE_BRASIL 16384
+                                               GERMAN 32768
+                                               FRENCH 65536
     
     vMAS         String[6]             Moon Azimuth String
 
