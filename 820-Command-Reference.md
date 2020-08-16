@@ -91,7 +91,7 @@ Backslash commands are available by default and are available regardless of acti
     \Yx[x][x][x]        - deactivate or activate AutoPark and set timer time
     \Z                  - suspend automatic remote commands
     \+                  - azimuth LCD display mode switch: normal, raw degrees, +overlap
-    \~                  - satellite tracking status
+    \~[x][x][x]         - satellite tracking status, x = seconds to periodically print (no argument = print once)
     \^x                 - activate or deactivate satellite tracking (x: 0 = deactivate, 1 = activate)
     \!                  - erase satellite TLE file area in eeprom
     \@                  - print satellite TLE file area from eeprom
