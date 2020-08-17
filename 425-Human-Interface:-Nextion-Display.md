@@ -181,12 +181,16 @@ API Variables
                                                SUN 256
                                                RTC 512  
                                                SATELLITE 1024
-                                               ENGLISH 2048
-                                               SPANISH 4096
-                                               CZECH 8192
-                                               PORTUGUESE_BRASIL 16384
-                                               GERMAN 32768
-                                               FRENCH 65536
+                                               PARK 2048
+                                               AUTOPARK 4096
+
+    gL         Integer, Bit Mapped  Language    
+                                               ENGLISH 1
+                                               SPANISH 2
+                                               CZECH 4
+                                               PORTUGUESE_BRASIL 8
+                                               GERMAN 16
+                                               FRENCH 32
     
     vMAS         String[6]             Moon Azimuth String
 
