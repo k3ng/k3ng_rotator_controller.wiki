@@ -98,7 +98,8 @@ Backslash commands are available by default and are available regardless of acti
     \#                  - load satellite Keplarian elements file into eeprom
     \$xxxxxxx           - change current satellite (xxxxxx = satellite name in stored TLE file)
     \%x[x][x]           - print next x passes of the current satellite (defaults to one with no parm)
-    \|                  - list satellites available for tracking
+    \|[x][x][x]         - list satellites available for tracking with current az and el, and next AOS and LOS,
+                          x = seconds to periodically print (no argument = print once)
 
 ## Extended Commands
 
