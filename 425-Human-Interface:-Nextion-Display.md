@@ -227,6 +227,15 @@ API Variables
     vS1-vS34     String[15]            Satellite #x in Stored TLEs (x = 1 to 34, 34 variables total)
                                        (Sample Data: "AO-07" Available for tracking with \$ command.  Example Cmd: "\$AO-070x0D" )
 
+    vSatNx       String                List of satellites next AOS, Satellite Name; x = 1 to NEXTION_NUMBER_OF_NEXT_SATELLITES setting
+                                       Example: "AO-07"
+
+    vSatOx       String                List of satellites next AOS, AOS / LOS string; x = 1 to NEXTION_NUMBER_OF_NEXT_SATELLITES setting
+                                       Example: "AOS in 5m"
+
+    vSatAx       Integer               List of satellites next AOS; Satellite AOS status; x = 1 to NEXTION_NUMBER_OF_NEXT_SATELLITES setting
+                                       0 = Not in AOS, 1 = In AOS
+
     gMSS         Integer, Bit Mapped   Moon, Sun, and Satellite Status
                                             Bit Values
                                                moon_tracking_active 1
