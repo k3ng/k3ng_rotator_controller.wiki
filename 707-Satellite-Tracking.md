@@ -76,7 +76,33 @@ Satellite tracking is fully suported on the Nextion display (FEATURE_NEXTION_DIS
     \%x[x][x]           - print next x passes of the current satellite (defaults to one with no parm)
 
 
-Room to store about 34 satellite TLEs on Arduino Mega with 4K of local variable space free
+
+
+# Loading TLEs
+
+Two Line Elements, or TLEs can be loaded into the system using the \# command.  TLEs define the orbit of satellites and are used to predict their position at any given time.  TLEs are stored in the EEPROM, are non-volatile, and remain across reboots.
+
+TLEs look like this:
+
+    AO-07
+    1 07530U 74089B   20233.79932519 -.00000039  00000-0  38858-4 0  9997
+    2 07530 101.8053 203.1944 0011782 239.9463 182.3764 12.53644665 94290
+
+They are updated regularly and you should refresh your TLEs every week or two to ensure that you have the latest data for the satellites you want to track.  Old TLEs may produce inaccurate results.  A good description of TLEs and satellite orbital mechanics is [here](https://en.wikipedia.org/wiki/Two-line_element_set).
+
+The process for loading TLEs is as follows.
+
+1.  Download bare TLEs into a text file.  [AMSAT](https://en.wikipedia.org/wiki/Two-line_element_set) is a good source for amateur radio related satellites.  Note that the TLEs ned to be [bare](https://en.wikipedia.org/wiki/Two-line_element_set) TLEs and not the ones that contain any headers like [these](https://www.amsat.org/amsat/ftp/keps/current/nasa.all).
+
+2.  Use a terminal program like PuTTY or Termite on Windows, or screen in the command prompt on Linux/BSD/MacOS.  The Arduino serial monitor WILL NOT WORK for this uploading operation because it strips carriage returns and line feeds from pasted text.  Don't try it.  It will not work.
+
+3.  Issue the \# command on the Arduino command line interface.  You will see a prompt to begin pasting the lines.
+
+4.  Paste the TLE file lines, in groups of about five to ten satellites.
+
+
+
+There is room to store about 34 satellite TLEs on an Arduino Mega wiwhich has 4K of EEPROM.
 
 # Satellite Data Updating Algorithm
 
@@ -110,6 +136,8 @@ Additionally, there is “calculation resolution throttling” in the satellite 
 Higher resolution times mean more calculation iterations to get to a result and more execution time, however the resulting time calculation is naturally more accurate.  An effect of this throttling is that you’ll get very accurate time predictions for times closer in future than ones further out.  So, an upcoming AOS in the next few hours will usually be within 10 seconds of what Gpredict or another computer program will predict.  The corresponding LOS time or an AOS or LOS time for tomorrow will have lower resolution and may differ as much as 30 or 120 seconds, but it’s good enough to know a general time for passes you have tomorrow.  Most folks only watch the clock seconds when they’re waiting for a satellite to pop up over the horizon
 
 # Script to Pull TLEs Automagically
+
+This script should work on most any Unix variant including Linux, BSD, and the MacOS terminal.
 
     #!/bin/sh
     rm nasabare.txt
