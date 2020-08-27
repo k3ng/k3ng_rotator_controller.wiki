@@ -71,8 +71,9 @@ Room to store about 34 satellite TLEs on Arduino Mega with 4K of local variable 
 
 # Satellite Data Updating Algorithm
 
+Here are details on how the K3NG Rotator Controller initializes the satellite tracking subsystem and updates satellite data:
  
-1.  Wait 4 seconds before initializing the satellite “subsystem”.   A lot of other stuff going on with the controller in the beginning.
+1.  The system waits 4 seconds before initializing the satellite “subsystem”.   A lot of other stuff going on with the controller in the beginning.
 2.  Load up the satellite data array with the names of the satellites from the TLE file in EEPROM.  If the TLE file area is empty or there are no valid satellites, default to a hardcoded TLE called AO7TEST and write the TLE to EEPROM.  Change the current satellite to whatever is stored in the configuration from EEPROM from the previous runtime.
 3.  Calculate az, el, lat, long, next AOS, and next LOS for the current satellite at low (120 second) resolution
 4.  Calculate az, el, lat, long, next AOS, and next LOS for each satellite in the array, sequentially, at low (120 second) resolution.
@@ -82,9 +83,12 @@ Room to store about 34 satellite TLEs on Arduino Mega with 4K of local variable 
 a. If the satellite next AOS is within 1 hour, recalculate the next AOS/LOS at high resolution (10 second) resolution.
 
 b. If the satellite next AOS is within the next 3 hours, recalculate the next AOS/LOS at medium (30 second) resolution.
+
 c. If the satellite doesn’t meet any of the over criteria, just recalculate the az, el, lat, and long
+
 d. If a satellite got tagged with a terminated calculation (see below), calculate it at low (120 second) resolution.
 Update the order of the array based on AOS status, and next event time.
+
  
 Additionally, there is “calculation resolution throttling” in the satellite data calculation routine:
  
