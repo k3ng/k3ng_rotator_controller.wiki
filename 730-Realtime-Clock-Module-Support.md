@@ -1,4 +1,4 @@
-#Operation
+# Operation
 
 DS1307 and PCF8583 realtime (RTC) clock modules are supported.  These modules maintain the time, even when not powered as they have self-contained batteries.
 
@@ -6,7 +6,7 @@ The time of the realtime clock is set by the \O command, described above in the 
 
 Note that cheap RTC modules may have issues with timekeeping accuracy and battery charging.  Consult Google if you have issues.
 
-#Configuration
+# Configuration
 
 To enable DS1307 module support, uncomment this line:
 
@@ -28,7 +28,7 @@ This setting configures how often the RTC is synchronized with GPS, if it is ava
 
 Both modules connect to the I2C bus, the SDA and SCA pins (pins 20 and 21 on an Arduino Mega).
 
-#Debugging
+# Debugging
 
 Use the \d command to see the status of the clock.  In the example below the clock status is "RTC_SYNC".
 
