@@ -102,9 +102,9 @@ The process for loading TLEs is as follows.
 
 4.  Paste the TLE file lines, in groups of about five to ten satellites.  On a Mega you will definitely not be able to paste the entire set of TLEs at once as the serial buffer will overrun.  I've had reports that you can on the Teensy.  I tend to load the Mega like so:
 
-[Screen Shot 2020-08-27 at 17 04 01](https://user-images.githubusercontent.com/3332720/91494788-67ec7480-e887-11ea-82f4-031b396988e1.png)
+![Screen Shot 2020-08-27 at 17 04 01](https://user-images.githubusercontent.com/3332720/91494788-67ec7480-e887-11ea-82f4-031b396988e1.png)
 
-[Screen Shot 2020-08-27 at 17 04 13](https://user-images.githubusercontent.com/3332720/91494836-82265280-e887-11ea-90c2-b212f8adbd73.png)
+![Screen Shot 2020-08-27 at 17 04 13](https://user-images.githubusercontent.com/3332720/91494836-82265280-e887-11ea-90c2-b212f8adbd73.png)
 
 
 
@@ -114,15 +114,8 @@ The process for loading TLEs is as follows.
 
 6.  Run the \@ command to view the currently stored TLE file.  It should look like what you pasted, however necessary data on TLE line 1 is not stored in order to save space and give you room for more TLEs.  It will look like this:
 
-      AO-07
-      1 07530U 74089B   20233.79932519 -.00000039 
-      2 07530 101.8053 203.1944 0011782 239.9463 182.3764 12.53644665 94290
-      UO-11
-      1 14781U 84021B   20233.78519042  .00000041 
-      2 14781  97.5902 242.5586 0008363   0.8591 359.2636 14.83185413962368
-      LO-19
-      1 20442U 90005G   20233.40271911 -.00000006 
-      2 20442  98.6958 180.8820 0011243 332.1305  27.9276 14.32958680597778
+![Screen Shot 2020-08-27 at 17 07 48](https://user-images.githubusercontent.com/3332720/91495022-daf5eb00-e887-11ea-8cc8-e3ca6b087926.png)
+
 
 7.  If you were running with the default hardcoded AO7TEST TLE, the system will automatically load up the first satellite in the saved TLE and make it the current satellite.
 
