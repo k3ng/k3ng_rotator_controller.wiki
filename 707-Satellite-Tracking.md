@@ -18,6 +18,12 @@ The K3NG Arduino Rotator Controller has the capability to track satellites realt
 
 5.  The list of satellites loaded can be viewed with the \| (backslash, pipe) command.  Upon first boot with the satellite tracking functionality you will see only the AO7TEST satellite.  The satellite azimuth, elevation, latitude, longitude, next AOS time, and next LOS are displayed.  
 
+6.  You can load TLEs into the controller using the \# command.  TLE Loading is described in more detail below.
+
+7.  Change the current satellite using the \$.  Examples: \$AO-07   \$NO-44  \$MAX VALIER SAT.  Names can be matched using just four characters.  Example: \$AO-0
+
+8.  To initiate tracking, issue the \^1 command.  To stop tracking, issue a \^0 command, or the Yaesu S command, or any other command that initiates manual rotation, rotation to a heading, or moon or sun tracking.  Hitting a rotation button will also deactivate satellite tracking.
+I
 # Features and Related Options
 
 
@@ -35,6 +41,9 @@ The K3NG Arduino Rotator Controller has the capability to track satellites realt
       #define OPTION_DISPLAY_SATELLITE_TRACKING_ALTERNATING_TIME_MS 5000
       #define LCD_DISPLAY_SATELLITE_VISIBLE_NOT_TRACKED_CHAR "~"
 
+## Nextion Touch Display
+
+Satellite tracking is fully suported on the Nextion display (FEATURE_NEXTION_DISPLAY).  No special settings are needed to enable this, the Nextion will recognize the presence of the satellite tracking feature and will enable the corresponding screen during boot up.
 
 # Settings
 
@@ -80,13 +89,13 @@ Here are details on how the K3NG Rotator Controller initializes the satellite tr
 5.  Update the order of the array based on AOS status, and next event time.
 6.  Continually perform updates to the data array:
 
-a. If the satellite next AOS is within 1 hour, recalculate the next AOS/LOS at high resolution (10 second) resolution.
+6a. If the satellite next AOS is within 1 hour, recalculate the next AOS/LOS at high resolution (10 second) resolution.
 
-b. If the satellite next AOS is within the next 3 hours, recalculate the next AOS/LOS at medium (30 second) resolution.
+6b. If the satellite next AOS is within the next 3 hours, recalculate the next AOS/LOS at medium (30 second) resolution.
 
-c. If the satellite doesn’t meet any of the over criteria, just recalculate the az, el, lat, and long
+6c. If the satellite doesn’t meet any of the over criteria, just recalculate the az, el, lat, and long
 
-d. If a satellite got tagged with a terminated calculation (see below), calculate it at low (120 second) resolution.
+6d. If a satellite got tagged with a terminated calculation (see below), calculate it at low (120 second) resolution.
 Update the order of the array based on AOS status, and next event time.
 
  
