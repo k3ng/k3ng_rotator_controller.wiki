@@ -38,18 +38,20 @@ Goody, K3NG 2020.08.27
 
 # Commands
 
-    \~                  - satellite tracking status
+    \|xxx               - list all satellites with current azimuth, elevation, latitude, longitude, and next AOS and LOS times
+                            xxx = seconds between period reports (optional)
+    \~xxx               - current satellite tracking status; xxx = seconds between period reports (optional)
     \^x                 - activate or deactivate satellite tracking (x: 0 = deactivate, 1 = activate)
     \!                  - erase satellite TLE file area in eeprom
     \@                  - print satellite TLE file area from eeprom
     \#                  - load satellite Keplarian elements file into eeprom
-                          DO NOT USE the Arduino IDE Serial Monitor or Termite terminal program (maybe others).  They strip
-                          carriage returns and line feeds from pasted text.  You can use PuTTY on Windows, and on
-                          Mac/Linux you can use the 'screen' command line program.
+                            DO NOT USE the Arduino IDE Serial Monitor or Termite terminal program (maybe others).  They strip
+                            carriage returns and line feeds from pasted text.  You can use PuTTY on Windows, and on
+                            Mac/Linux you can use the 'screen' command line program.
 
     \$xxxxxxx           - change current satellite (xxxxxx = satellite name in stored TLE file)
     \%x[x][x]           - print next x passes of the current satellite (defaults to one with no parm)
-    \|                  - list satellites available for tracking
+
 
 Room to store about 34 satellite TLEs on Arduino Mega with 4K of local variable space free
 
