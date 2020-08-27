@@ -1,10 +1,6 @@
 # Introduction
 
-This is under construction and consists mainly of notes and copy-and-paste information.  I intend to complete this documentation and release a video describing the functionality in detail.
-
-Goody, K3NG 2020.08.27
-
-The K3NG Arduino Rotator Controller has the capability to track satellites realtime. 
+The K3NG Arduino Rotator Controller has the capability to track satellites in realtime. All functionality below is tested and working.
 
 # Quickstart
 
