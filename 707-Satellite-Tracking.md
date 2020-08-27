@@ -96,7 +96,7 @@ The process for loading TLEs is as follows.
 
 1.  Download bare TLEs into a text file.  [AMSAT](https://en.wikipedia.org/wiki/Two-line_element_set) is a good source for amateur radio related satellites.  Note that the TLEs ned to be [bare](https://en.wikipedia.org/wiki/Two-line_element_set) TLEs and not the ones that contain any headers like [these](https://www.amsat.org/amsat/ftp/keps/current/nasa.all).
 
-2.  Use a terminal program like PuTTY or Termite on Windows, or screen in the command prompt on Linux/BSD/MacOS.  The Arduino serial monitor WILL NOT WORK for this uploading operation because it strips carriage returns and line feeds from pasted text.  Don't try it.  It will not work.
+2.  Use a terminal program like PuTTY or Termite on Windows, or screen in the command prompt on Linux/BSD/MacOS.  The Arduino serial monitor WILL NOT WORK for this uploading operation because it strips carriage returns and line feeds from pasted text.  Don't try it.  It will not work.  (In PuTTY, paste is executed by doing a right-click.  It's not intuitive nor have I seen this in any other program, but that's how they implemented it.)
 
 3.  Issue the \# command on the Arduino command line interface.  You will see a prompt to begin pasting the lines.
 
@@ -108,7 +108,7 @@ The process for loading TLEs is as follows.
 
 
 
-...and so on.
+...and so on.  Do not put blank lines in between lines or groups of satellite TLEs that have been pasted.  Using the screen command line program on MacOS, I have to do a return after each group of TLEs I paste.  This may vary depending on your operating system and terminal program.  Do not use the Arduino serial monitor.  Have I mentioned that you should not use the Arduino serial monitor?
 
 5.  The upload will automatically terminate if there has been 20 seconds of serial port inactivity, double return was sent, or the end of the EEPROM is reached.  You will receive a message that the file has been saved.  If you did hit the end of the EEPROM, you will receive a message that the file was truncated.  Do not worry, the TLE will still work fine if it is truncated.
 
@@ -123,7 +123,7 @@ The process for loading TLEs is as follows.
 
 9. All tracking operations are performed on the current satellite.  The current satellite can be viewed with the \~ command, in the debug log \D, or appears in bold in the \| command if the VT100 terminal emulation option is enabled.
 
-There is room to store about 34 satellite TLEs on an Arduino Mega wiwhich has 4K of EEPROM.  You do not need to erase the EEPROM TLE file store area prior to uploading new TLEs, but you can erase the area with the \! command.
+There is room to store about 34 satellite TLEs on an Arduino Mega which has 4K of EEPROM.  A Teensy 3.2 will hold about 16 satellites.  You do not need to erase the EEPROM TLE file store area prior to uploading new TLEs, but you can erase the area with the \! command.
 
 
 # Satellite Data Updating Algorithm
@@ -136,14 +136,10 @@ Here are details on how the K3NG Rotator Controller initializes the satellite tr
 4.  Calculate az, el, lat, long, next AOS, and next LOS for each satellite in the array, sequentially, at low (120 second) resolution.
 5.  Update the order of the array based on AOS status, and next event time.
 6.  Continually perform updates to the data array:
-
-6a. If the satellite next AOS is within 1 hour, recalculate the next AOS/LOS at high resolution (10 second) resolution.
-
-6b. If the satellite next AOS is within the next 3 hours, recalculate the next AOS/LOS at medium (30 second) resolution.
-
-6c. If the satellite doesn’t meet any of the over criteria, just recalculate the az, el, lat, and long
-
-6d. If a satellite got tagged with a terminated calculation (see below), calculate it at low (120 second) resolution.
+    If the satellite next AOS is within 1 hour, recalculate the next AOS/LOS at high resolution (10 second) resolution.
+    If the satellite next AOS is within the next 3 hours, recalculate the next AOS/LOS at medium (30 second) resolution.
+    If the satellite doesn’t meet any of the over criteria, just recalculate the az, el, lat, and long
+    If a satellite got tagged with a terminated calculation (see below), calculate it at low (120 second) resolution.
 Update the order of the array based on AOS status, and next event time.
 
  
@@ -159,7 +155,7 @@ Higher resolution times mean more calculation iterations to get to a result and 
 
 # Script to Pull TLEs Automagically
 
-This script should work on most any Unix variant including Linux, BSD, and the MacOS terminal.
+This script will work on most any Unix variant including Linux, BSD, and the MacOS terminal.
 
     #!/bin/sh
     rm nasabare.txt
@@ -178,7 +174,6 @@ This script should work on most any Unix variant including Linux, BSD, and the M
     grep -A 2 CAS-4A nasabare.txt >> tles.txt
     grep -A 2 CAS-4B nasabare.txt >> tles.txt
     grep -A 2 SO-50 nasabare.txt >> tles.txt
-    grep -A 2 IO-86 nasabare.txt >> tles.txt
     grep -A 2 EO-88 nasabare.txt >> tles.txt
     grep -A 2 PO-101 nasabare.txt >> tles.txt
     grep -A 2 XW-2A nasabare.txt >> tles.txt
