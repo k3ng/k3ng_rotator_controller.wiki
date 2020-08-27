@@ -112,7 +112,7 @@ The process for loading TLEs is as follows.
 
 5.  The upload will automatically terminate if there has been 20 seconds of serial port inactivity, double return was sent, or the end of the EEPROM is reached.  You will receive a message that the file has been saved.  If you did hit the end of the EEPROM, you will receive a message that the file was truncated.  Do not worry, the TLE will still work fine if it is truncated.
 
-6.  Run the \@ command to view the currently stored TLE file.  It should look like what you pasted, however necessary data on TLE line 1 is not stored in order to save space and give you room for more TLEs.  It will look like this:
+6.  Run the \@ command to view the currently stored TLE file.  It should look like what you pasted, however unnecessary data on TLE line 1 is not stored in order to save space and give you room for more TLEs.  It will look like this:
 
 ![Screen Shot 2020-08-27 at 17 07 48](https://user-images.githubusercontent.com/3332720/91495022-daf5eb00-e887-11ea-8cc8-e3ca6b087926.png)
 
