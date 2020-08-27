@@ -10,6 +10,8 @@ Additional information including "how to" videos, demonstrations, and new featur
 
 [G4HSK - Rotator Controller Using Arduino and PstRotator](https://radio.g4hsk.co.uk/2m-eme/rotator-controller/)
 
+[EA2J, Enio's Implementation - Español](https://enioea2hw.wordpress.com/2020/07/25/interfaz-y-consola-auxiliar-para-un-rotor-yaesu-g-450dc/)
+
 [Youtube Videos - Lots of Them !](https://www.youtube.com/results?search_query=k3ng+rotator+controller)
 
 [Google !](https://www.google.com/search?q=k3ng+rotator+controller&oq=k3ng+rotator+controller)
