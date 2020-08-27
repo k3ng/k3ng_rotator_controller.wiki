@@ -4,6 +4,16 @@ This is under construction and consists mainly of notes and copy-and-paste infor
 
 Goody, K3NG 2020.08.27
 
+The K3NG Arduino Rotator Controller has the capability to track satellites realtime. 
+
+# Quickstart
+
+1.  Hardware - You need an Arduino Mega or similar platform.  Don't even try this with an Uno or Nano.  (No, don't even for support for these.)
+
+2.  Software - Enable FEATURE_SATELLITE_TRACKING in your features and options file.  Compile, and upload to your Arduino.
+
+3.  The Arduino will boot up as normal.  The first time you run the software with satellite tracking, it will load up a hardcoded Two Line Element (TLE) from code and write it to EEPROM.  The satellite is called AO7TEST, and is the venerable AO-7 satellite.  (_Please be aware the age of the TLE data and the accuracy of the tracking of AO-7 will vary depending on when you downloaded the code and how recently the hardcoded TLE in the Arduino code was updated.  The hardcoded AO7TEST TLE data is intended only to bootstrap the unit initially and give you the ability to test out the functionality immediately, prior to loading a real TLE file_)
+
 # Features and Related Options
 
 
@@ -66,6 +76,7 @@ Room to store about 34 satellite TLEs on Arduino Mega with 4K of local variable 
 6.  Continually perform updates to the data array:
 
 a. If the satellite next AOS is within 1 hour, recalculate the next AOS/LOS at high resolution (10 second) resolution.
+
 b. If the satellite next AOS is within the next 3 hours, recalculate the next AOS/LOS at medium (30 second) resolution.
 c. If the satellite doesn’t meet any of the over criteria, just recalculate the az, el, lat, and long
 d. If a satellite got tagged with a terminated calculation (see below), calculate it at low (120 second) resolution.
@@ -74,7 +85,9 @@ Update the order of the array based on AOS status, and next event time.
 Additionally, there is “calculation resolution throttling” in the satellite data calculation routine:
  
 1.  If a high resolution calculation has been running for more than 1 second, drop down to medium resolution.
+
 2.  If a medium resolution calculation has been running for more than 5 seconds, drop down to low resolution.
+
 3.  If a calculation has been running for more than 10 seconds, terminate it.
  
 Higher resolution times mean more calculation iterations to get to a result and more execution time, however the resulting time calculation is naturally more accurate.  An effect of this throttling is that you’ll get very accurate time predictions for times closer in future than ones further out.  So, an upcoming AOS in the next few hours will usually be within 10 seconds of what Gpredict or another computer program will predict.  The corresponding LOS time or an AOS or LOS time for tomorrow will have lower resolution and may differ as much as 30 or 120 seconds, but it’s good enough to know a general time for passes you have tomorrow.  Most folks only watch the clock seconds when they’re waiting for a satellite to pop up over the horizon
