@@ -1,6 +1,8 @@
 # Introduction
 
-_This is under construction (Goody, K3NG 2020.08.09)_
+This is under construction and consists mainly of notes and copy-and-paste information.  I intend to complete this documentation and release a video describing the functionality in detail.
+
+Goody, K3NG 2020.08.27
 
 # Features and Related Options
 
@@ -50,6 +52,30 @@ _This is under construction (Goody, K3NG 2020.08.09)_
     \|                  - list satellites available for tracking
 
 Room to store about 34 satellite TLEs on Arduino Mega with 4K of local variable space free
+
+# Satellite Data Updating Algorithm
+
+ 
+1.  Wait 4 seconds before initializing the satellite “subsystem”.   A lot of other stuff going on with the controller in the beginning.
+2.  Load up the satellite data array with the names of the satellites from the TLE file in EEPROM.  If the TLE file area is empty or there are no valid satellites, default to a hardcoded TLE called AO7TEST and write the TLE to EEPROM.  Change the current satellite to whatever is stored in the configuration from EEPROM from the previous runtime.
+3.  Calculate az, el, lat, long, next AOS, and next LOS for the current satellite at low (120 second) resolution
+4.  Calculate az, el, lat, long, next AOS, and next LOS for each satellite in the array, sequentially, at low (120 second) resolution.
+5.  Update the order of the array based on AOS status, and next event time.
+6.  Continually perform updates to the data array:
+
+a. If the satellite next AOS is within 1 hour, recalculate the next AOS/LOS at high resolution (10 second) resolution.
+b. If the satellite next AOS is within the next 3 hours, recalculate the next AOS/LOS at medium (30 second) resolution.
+c. If the satellite doesn’t meet any of the over criteria, just recalculate the az, el, lat, and long
+d. If a satellite got tagged with a terminated calculation (see below), calculate it at low (120 second) resolution.
+Update the order of the array based on AOS status, and next event time.
+ 
+Additionally, there is “calculation resolution throttling” in the satellite data calculation routine:
+ 
+1.  If a high resolution calculation has been running for more than 1 second, drop down to medium resolution.
+2.  If a medium resolution calculation has been running for more than 5 seconds, drop down to low resolution.
+3.  If a calculation has been running for more than 10 seconds, terminate it.
+ 
+Higher resolution times mean more calculation iterations to get to a result and more execution time, however the resulting time calculation is naturally more accurate.  An effect of this throttling is that you’ll get very accurate time predictions for times closer in future than ones further out.  So, an upcoming AOS in the next few hours will usually be within 10 seconds of what Gpredict or another computer program will predict.  The corresponding LOS time or an AOS or LOS time for tomorrow will have lower resolution and may differ as much as 30 or 120 seconds, but it’s good enough to know a general time for passes you have tomorrow.  Most folks only watch the clock seconds when they’re waiting for a satellite to pop up over the horizon
 
 # Script to Pull TLEs Automagically
 
