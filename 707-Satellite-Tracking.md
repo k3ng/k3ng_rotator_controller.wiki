@@ -10,13 +10,13 @@ The K3NG Arduino Rotator Controller has the capability to track satellites in re
 
 3.  The Arduino will boot up as normal.  The first time you run the software with satellite tracking, it will load up a hardcoded Two Line Element (TLE) from code and write it to EEPROM.  The satellite is called AO7TEST, and is the venerable AO-7 satellite.  (_Please be aware the age of the TLE data and the accuracy of the tracking of AO-7 will vary depending on when you downloaded the code and how recently the hardcoded TLE in the Arduino code was updated.  The hardcoded AO7TEST TLE data is intended only to bootstrap the unit initially and give you the ability to test out the functionality immediately, prior to loading a real TLE file_)
 
-4.  You can see the current status of the current satellite (AO7TEST) by running the \~  (backslash, tilde) command in the CLI (serial interface).  Running it without parameters prints the status once.  Provide a number as an argument will cause the command to periodically print the status every X seconds. For example, \~5 would cause the unit to print out the status every 5 seconds.  Running the \~ command again will cause one more print out and cease the periodic status print outs.
+4.  You can see the current status of the current satellite (AO7TEST) by running the \\~  (backslash, tilde) command in the CLI (serial interface).  Running it without parameters prints the status once.  Provide a number as an argument will cause the command to periodically print the status every X seconds. For example, \\~5 would cause the unit to print out the status every 5 seconds.  Running the \~ command again will cause one more print out and cease the periodic status print outs.
 
-5.  The list of satellites loaded can be viewed with the \| (backslash, pipe) command.  Upon first boot with the satellite tracking functionality you will see only the AO7TEST satellite.  The satellite azimuth, elevation, latitude, longitude, next AOS time, and next LOS are displayed.  
+5.  The list of satellites loaded can be viewed with the \\| (backslash, pipe) command.  Upon first boot with the satellite tracking functionality you will see only the AO7TEST satellite.  The satellite azimuth, elevation, latitude, longitude, next AOS time, and next LOS are displayed.  
 
-6.  You can load TLEs into the controller using the \# command.  TLE Loading is described in more detail below.
+6.  You can load TLEs into the controller using the \\# command.  TLE Loading is described in more detail below.
 
-7.  Change the current satellite using the \$.  Examples: \$AO-07   \$NO-44  \$MAX VALIER SAT.  Names can be matched using just four characters.  Example: \$AO-0
+7.  Change the current satellite using the \\$.  Examples: \$AO-07   \$NO-44  \$MAX VALIER SAT.  Names can be matched using just four characters.  Example: \$AO-0
 
 8.  To initiate tracking, issue the \^1 command.  To stop tracking, issue a \^0 command, or the Yaesu S command, or any other command that initiates manual rotation, rotation to a heading, or moon or sun tracking.  Hitting a rotation button will also deactivate satellite tracking.
 I
