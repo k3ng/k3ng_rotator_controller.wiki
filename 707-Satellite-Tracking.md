@@ -134,9 +134,9 @@ Here are details on how the K3NG Rotator Controller initializes the satellite tr
 6.  Continually perform updates to the data array:
     If the satellite next AOS is within 1 hour, recalculate the next AOS/LOS at high resolution (10 second) resolution.
     If the satellite next AOS is within the next 3 hours, recalculate the next AOS/LOS at medium (30 second) resolution.
-    If the satellite doesn’t meet any of the over criteria, just recalculate the az, el, lat, and long
+    If the satellite doesn’t meet any of the over criteria, just recalculate the azimuth, elevation, latitude, and longitude
     If a satellite got tagged with a terminated calculation (see below), calculate it at low (120 second) resolution.
-Update the order of the array based on AOS status, and next event time.
+Update the order of the array based on AOS status, and next event time.  (Is your head spinning yet?  Wait, there's more!)
 
  
 Additionally, there is “calculation resolution throttling” in the satellite data calculation routine:
