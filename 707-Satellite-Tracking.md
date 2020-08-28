@@ -10,16 +10,16 @@ The K3NG Arduino Rotator Controller has the capability to track satellites in re
 
 3.  The Arduino will boot up as normal.  The first time you run the software with satellite tracking, it will load up a hardcoded Two Line Element (TLE) from code and write it to EEPROM.  The satellite is called AO7TEST, and is the venerable AO-7 satellite.  (_Please be aware the age of the TLE data and the accuracy of the tracking of AO-7 will vary depending on when you downloaded the code and how recently the hardcoded TLE in the Arduino code was updated.  The hardcoded AO7TEST TLE data is intended only to bootstrap the unit initially and give you the ability to test out the functionality immediately, prior to loading a real TLE file_)
 
-4.  You can see the current status of the current satellite (AO7TEST) by running the \\~  (backslash, tilde) command in the CLI (serial interface).  Running it without parameters prints the status once.  Provide a number as an argument will cause the command to periodically print the status every X seconds. For example, \\~5 would cause the unit to print out the status every 5 seconds.  Running the \~ command again will cause one more print out and cease the periodic status print outs.
+4.  You can see the current status of the current satellite (AO7TEST) by running the \\~  (backslash, tilde) command in the CLI (serial interface).  Running it without parameters prints the status once.  Provide a number as an argument will cause the command to periodically print the status every X seconds. For example, \\~5 would cause the unit to print out the status every 5 seconds.  Running the \\~ command again will cause one more print out and cease the periodic status print outs.
 
 5.  The list of satellites loaded can be viewed with the \\| (backslash, pipe) command.  Upon first boot with the satellite tracking functionality you will see only the AO7TEST satellite.  The satellite azimuth, elevation, latitude, longitude, next AOS time, and next LOS are displayed.  
 
 6.  You can load TLEs into the controller using the \\# command.  TLE Loading is described in more detail below.
 
-7.  Change the current satellite using the \\$.  Examples: \$AO-07   \$NO-44  \$MAX VALIER SAT.  Names can be matched using just four characters.  Example: \$AO-0
+7.  Change the current satellite using the \\$.  Examples: \\$AO-07   \\$NO-44  \\$MAX VALIER SAT.  Names can be matched using just four characters.  Example: \\$AO-0
 
-8.  To initiate tracking, issue the \^1 command.  To stop tracking, issue a \^0 command, or the Yaesu S command, or any other command that initiates manual rotation, rotation to a heading, or moon or sun tracking.  Hitting a rotation button will also deactivate satellite tracking.
-I
+8.  To initiate tracking, issue the \\^1 command.  To stop tracking, issue a \\^0 command, or the Yaesu S command, or any other command that initiates manual rotation, rotation to a heading, or initiates moon or sun tracking.  Hitting a rotation button or the stop button will also deactivate satellite tracking.
+
 # Features and Related Options
 
 
@@ -94,7 +94,7 @@ The process for loading TLEs is as follows.
 
 2.  Use a terminal program like PuTTY or Termite on Windows, or screen in the command prompt on Linux/BSD/MacOS.  The Arduino serial monitor WILL NOT WORK for this uploading operation because it strips carriage returns and line feeds from pasted text.  Don't try it.  It will not work.  (In PuTTY, paste is executed by doing a right-click.  It's not intuitive nor have I seen this in any other program, but that's how they implemented it.)
 
-3.  Issue the \# command on the Arduino command line interface.  You will see a prompt to begin pasting the lines.
+3.  Issue the \\# command on the Arduino command line interface.  You will see a prompt to begin pasting the lines.
 
 4.  Paste the TLE file lines, in groups of about five to ten satellites.  On a Mega you will definitely not be able to paste the entire set of TLEs at once as the serial buffer will overrun.  I've had reports that you can on the Teensy.  I tend to load the Mega like so:
 
@@ -108,18 +108,18 @@ The process for loading TLEs is as follows.
 
 5.  The upload will automatically terminate if there has been 20 seconds of serial port inactivity, double return was sent, or the end of the EEPROM is reached.  You will receive a message that the file has been saved.  If you did hit the end of the EEPROM, you will receive a message that the file was truncated.  Do not worry, the TLE will still work fine if it is truncated.
 
-6.  Run the \@ command to view the currently stored TLE file.  It should look like what you pasted, however unnecessary data on TLE line 1 is not stored in order to save space and give you room for more TLEs.  It will look like this:
+6.  Run the \\@ command to view the currently stored TLE file.  It should look like what you pasted, however unnecessary data on TLE line 1 is not stored in order to save space and give you room for more TLEs.  It will look like this:
 
 ![Screen Shot 2020-08-27 at 17 07 48](https://user-images.githubusercontent.com/3332720/91495022-daf5eb00-e887-11ea-8cc8-e3ca6b087926.png)
 
 
 7.  If you were running with the default hardcoded AO7TEST TLE, the system will automatically load up the first satellite in the saved TLE and make it the current satellite.
 
-8.  You can switch to any satellite in the TLE file (view with the \@ or \| commands) using the \$ command.  The current satellite is stored in the non-volatile EEPROM configuration within 30 seconds of changing it.
+8.  You can switch to any satellite in the TLE file (view with the \\@ or \\| commands) using the \\$ command.  The current satellite is stored in the non-volatile EEPROM configuration within 30 seconds of changing it.
 
-9. All tracking operations are performed on the current satellite.  The current satellite can be viewed with the \~ command, in the debug log \D, or appears in bold in the \| command if the VT100 terminal emulation option is enabled.
+9. All tracking operations are performed on the current satellite.  The current satellite can be viewed with the \\~ command, in the debug log \D, or appears in bold in the \| command if the VT100 terminal emulation option is enabled.
 
-There is room to store about 34 satellite TLEs on an Arduino Mega which has 4K of EEPROM.  A Teensy 3.2 will hold about 16 satellites.  You do not need to erase the EEPROM TLE file store area prior to uploading new TLEs, but you can erase the area with the \! command.
+There is room to store about 34 satellite TLEs on an Arduino Mega which has 4K of EEPROM.  A Teensy 3.2 will hold about 16 satellites.  You do not need to erase the EEPROM TLE file store area prior to uploading new TLEs, but you can erase the area with the \\! command.
 
 
 # Satellite Data Updating Algorithm
