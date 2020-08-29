@@ -139,9 +139,9 @@ Backslash commands are available by default and are available regardless of acti
     \?SA                - stop azimuth rotation
     \?SE                - stop elevation rotation
     \?SS                - stop all rotation
-    \?AO                - azimuth full CCW calibration
+    \?AO                - azimuth full CCW calibration      (Alpha Oscar, not A zero)
     \?AF                - azimuth full CW calibration
-    \?EO                - elevation full DOWN calibration
+    \?EO                - elevation full DOWN calibration   (Echo Oscar, not E zero)
     \?EF                - elevation full UP calibration
     \?CV                - query code version
 
