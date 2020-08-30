@@ -77,6 +77,8 @@ Backslash commands are available by default and are available regardless of acti
     \Nxx                - change I/O pin HIGH, xx = pin number
     \Oyyyymmddhhmm[ss]  - set clock (enter UTC time, not local time, seconds are optional) 
     \P                  - park antenna
+    \PA[x][x][x]        - set / query park azimuth
+    \PE[x][x][x]        - set / query park elevation
     \Q                  - Save settings in the EEPROM and restart
     \R                  - remote port receive sniff activate/deactivate
     \S[string]          - send text out remote port
