@@ -248,6 +248,12 @@ API Variables
 
     gDP          Integer               Number of decimal places used in various heading variables (set by DISPLAY_DECIMAL_PLACES)
 
+    vPA          Integer               Park azimuth setting
+
+    vPE          Integer               Park elevation setting
+
+    vAT          Integer               AutoPark time setting, in minutes
+
     vConResult   String                Result of backslash commands sent to the Arduino
 
 It is not necessary to copy all API variables to all display pages, however it's highly recommended.  The reason for this is that the Arduino Rotator Controller attempts to periodically update all API variables, regardless of what display page is active or what API variables exist on that page.  Attempts to update an API variable that doesn't existing on a page results in the Nextion display returning an error code back to the Arduino.  This is not a fatal event but creates additional unnecessary serial port traffic.
