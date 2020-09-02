@@ -1,6 +1,15 @@
-## Potentiometer Sensors
+## Potentiometer / Voltage Input Sensors (FEATURE_AZ_POSITION_POTENTIOMETER & FEATURE_EL_POSITION_POTENTIOMETER)
 
-There are two methods to calibrate potentiometer sensors.
+Initially, the calibration is written to the unit using these settings:
+
+    #define ANALOG_AZ_FULL_CCW_EEPROM_INITIALIZE 1
+    #define ANALOG_AZ_FULL_CW_EEPROM_INITIALIZE 1023
+    #define ANALOG_EL_FULL_DOWN_EEPROM_INITIALIZE 1
+    #define ANALOG_EL_FULL_UP_EEPROM_INITIALIZE 1023
+
+These settings are written to EEPROM only upon the first boot up of the code, or will be written to EEPROM if the \Q command is executed.
+
+There are two methods to calibrate potentiometer sensors at runtime:
 
 ### Yaesu GS-232 Emulation
 
@@ -12,12 +21,12 @@ The calibration settings are written to non-volatile EEPROM memory.
 
 ### Extended Commands
 
-    \?AO                - azimuth full CCW calibration
+    \?AO                - azimuth full CCW calibration  (Alpha OSCAR, not Alpha ZERO)
     \?AF                - azimuth full CW calibration
     \?EO                - elevation full DOWN calibration
-    \?EF                - elevation full UP calibration
+    \?EF                - elevation full UP calibration   (Echo OSCAR, not Echo ZERO)
 
-The \A and \B commands can also be used to calibrate potentiometer sensors, however the proper and best way is to use the commands above.
+The \A and \B commands are intended mainly for rotary encoders and should NOT be used for potentiometer / analog voltage sensors.  Easycom and DCU-1 do not have any commands for calibration.
 
 ## I2C Sensors
 
@@ -25,7 +34,7 @@ The \A and \B commands can also be used to calibrate potentiometer sensors, howe
     \Bx[xxx][.][xxxx]   - manually calibrate elevation
 
 
-## Rotary Encoder Sensros and Pulse Input
+## Rotary Encoder Sensors and Pulse Input
 
     \Ax[x][x]           - manually calibrate azimuth
     \Bx[x][x]           - manually calibrate elevation
