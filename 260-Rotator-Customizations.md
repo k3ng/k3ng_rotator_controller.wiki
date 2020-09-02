@@ -4,7 +4,7 @@ By default the code is configured for the azimuth rotation starting at 180 degre
 
 `#define AZIMUTH_STARTING_POINT_EEPROM_INITIALIZE 180`
 
-After changing this setting you must run the \E command to re-initialize the EEPROM.
+After changing this setting you must run the \E or \Q command to re-initialize the EEPROM.
 
 To default to "north center" or 0 degrees, change this setting to 0.  Note that if Yaesu GS-232B emulation is enabled, the Z command will toggle between north (0 degree) and south (180 degree) center modes and will override the setting.  
 
