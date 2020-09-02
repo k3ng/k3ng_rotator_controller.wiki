@@ -20,7 +20,7 @@ To change the rotation capability, change this setting:
 
 ...and run the \Q or \E command to write to EEPROM.  The setting is the rotation capability in degrees.  Note that if Yaesu GS-232B emulation is enabled, the P36 and P45 commands will switch between 360 degree and 450 degree modes and write the configuration change to EEPROM. 
 
-The rotation capability can also be changed at runtime and saved to EEPROM using the JI command.
+The rotation capability can also be changed at runtime and saved to EEPROM using the \J command.
 
 
 # Support for Elevation Rotators That Don't Rotate (Elevate) 180 Degrees
@@ -29,5 +29,5 @@ Change this setting to alter the maximum elevation:
 
 `#define ELEVATION_MAXIMUM_DEGREES 180`
 
-After changing this setting you must run the \E command to re-initialize the EEPROM.
+After changing this setting you must run the \E or \Q command to re-initialize the EEPROM.
 
