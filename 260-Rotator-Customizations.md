@@ -1,4 +1,4 @@
-# Rotation Starting Point / Maximum Counterclockwise (CCW)
+# Rotation Starting Point - Maximum Counterclockwise (CCW)
 
 By default the code is configured for the azimuth rotation starting at 180 degrees or "south center" in Yaesu terminology.  The default can be changed with this setting:
 
