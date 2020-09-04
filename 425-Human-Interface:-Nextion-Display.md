@@ -166,6 +166,7 @@ API Variables
                                                  AUTOCORRECT_WATCHING_AZ 8192
                                                overlap_indicator 16384
                                                autopark_active 32768
+                                               configuration_dirty 65536
 
     gSC         Integer, Bit Mapped   System Capabilities  (variable definition is in Nextion Program.s)
                                             Bit Values
