@@ -254,8 +254,10 @@ API Variables
     vAT          Integer               AutoPark time setting, in minutes
 
     vConResult   String                Result of backslash commands sent to the Arduino
+    
+    vRCVersion   String                The Arduino Rotator Controller's code version 
 
-    vRCAPIv     Integer               The Arduino Rotator Controller's API version (DEPRECATED IN VERSION 2020.09.01.03)
+    vRCAPIv      Integer               The Arduino Rotator Controller's API version (DEPRECATED IN VERSION 2020.09.01.03)
 
 It is not necessary to copy all API variables to all display pages, however it's highly recommended.  The reason for this is that the Arduino Rotator Controller attempts to periodically update all API variables, regardless of what display page is active or what API variables exist on that page.  Attempts to update an API variable that doesn't existing on a page results in the Nextion display returning an error code back to the Arduino.  This is not a fatal event but creates additional unnecessary serial port traffic.
 
