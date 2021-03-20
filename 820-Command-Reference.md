@@ -102,6 +102,7 @@ Backslash commands are available by default and are available regardless of acti
     \%x[x][x]           - print next x passes of the current satellite (defaults to one with no parm)
     \|[x][x][x]         - list satellites available for tracking with current az and el, and next AOS and LOS,
                           x = seconds to periodically print (no argument = print once)
+    \(                  - show satellite, sun, and moon automatic tracking parameters
 
 ## Extended Commands
 
@@ -141,6 +142,15 @@ Backslash commands are available by default and are available regardless of acti
     \?SA                - stop azimuth rotation
     \?SE                - stop elevation rotation
     \?SS                - stop all rotation
+    \?TSxxxx            - set satellite tracking check interval (mS)
+    \?TUxxxx            - set sun tracking check interval (mS)
+    \?TMxxxx            - set moon tracking check interval (mS)
+    \?TXxxxx            - set satellite rotation interval (mS)
+    \?TYxxxx            - set sun rotation interval (mS)
+    \?TZxxxx            - set moon rotation interval (mS)
+    \?TAx[.]x           - set satellite degrees difference threshold
+    \?TBx[.]x           - set sun degrees difference threshold
+    \?TCx[.]x           - set moon degrees difference threshold
     \?AO                - azimuth full CCW calibration      (Alpha Oscar, not A zero)
     \?AF                - azimuth full CW calibration
     \?EO                - elevation full DOWN calibration   (Echo Oscar, not E zero)
