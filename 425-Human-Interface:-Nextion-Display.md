@@ -168,6 +168,10 @@ API Variables
                                                autopark_active 32768
                                                configuration_dirty 65536
 
+    gV2         Integer, Bit Mapped   Various States 2, The Sequel
+                                            Bit Values
+                                              audible_alert_enabled 1
+
     gSC         Integer, Bit Mapped   System Capabilities  (variable definition is in Nextion Program.s)
                                             Bit Values
                                                GS_232A 1
@@ -183,6 +187,7 @@ API Variables
                                                SATELLITE 1024
                                                PARK 2048
                                                AUTOPARK 4096
+                                               AUDIBLE_ALERT 8192
 
     gL         Integer, Bit Mapped  Language    
                                                ENGLISH 1
@@ -252,6 +257,24 @@ API Variables
     vPE          Integer               Park elevation setting
 
     vAT          Integer               AutoPark time setting, in minutes
+
+    gTS          Integer               Satellite tracking check interval (mS)
+
+    gTU          Integer               Sun tracking check interval (mS)
+
+    gTM          Integer               Moon tracking check interval (mS)
+
+    gTX          Integer               Satellite tracking rotation interval (mS)
+
+    gTY          Integer               Sun tracking rotation interval (mS)
+
+    gTZ          Integer               Moon tracking rotation interval (mS)
+
+    vTA          String[5]             Satellite tracking degrees difference threshold
+
+    vTB          String[5]             Sun tracking degrees difference threshold
+
+    vTC          String[5]             Moon tracking degrees difference threshold
 
     vConResult   String                Result of backslash commands sent to the Arduino
     
