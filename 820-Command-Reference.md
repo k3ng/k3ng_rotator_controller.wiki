@@ -103,6 +103,11 @@ Backslash commands are available by default and are available regardless of acti
     \|[x][x][x]         - list satellites available for tracking with current az and el, and next AOS and LOS,
                           x = seconds to periodically print (no argument = print once)
     \(                  - show satellite, sun, and moon automatic tracking parameters
+    \-                  - query audible alert state
+    \-0                 - disable audible alerts
+    \-1                 - enable audible alerts
+    \-X                 - silence current audible alert
+    \-~                 - manually trigger audible alert    
 
 ## Extended Commands
 
