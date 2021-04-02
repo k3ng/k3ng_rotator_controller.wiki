@@ -108,6 +108,10 @@ Backslash commands are available by default and are available regardless of acti
     \-1                 - enable audible alerts
     \-X                 - silence current audible alert
     \-~                 - manually trigger audible alert    
+    \-A0                - disable AZ target alert
+    \-A1                - enable AZ target alert
+    \-E0                - disable EL target alert
+    \-E1                - enable EL target alert 
 
 ## Extended Commands
 
