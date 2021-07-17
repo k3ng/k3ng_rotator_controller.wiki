@@ -165,6 +165,7 @@ Backslash commands are available by default and are available regardless of acti
     \?EO                - elevation full DOWN calibration   (Echo Oscar, not E zero)
     \?EF                - elevation full UP calibration
     \?CV                - query code version
+    \?NG                - output Nextion gSC variable immediately on Nextion port
 
 ### Extended Command Responses
 
