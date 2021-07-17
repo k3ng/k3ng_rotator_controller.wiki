@@ -4,7 +4,7 @@ The K3NG Arduino Rotator Controller support Nextion displays.  As of this writin
 
 If you are unfamiliar with Nextion displays, [this is an excellent tutorial](https://randomnerdtutorials.com/nextion-display-with-arduino-getting-started/) on using them with Arduinos.  Some of the steps below are covered in more detail in this tutorial.
 
-_Update 2020-07-17: Adam, VK4GHZ is going to be leading Nextion display development going forward, Goody, K3NG, is going to continue maintaining and enhancing the API described below.  More details soon._
+Adam, VK4GHZ leads Nextion display development; Goody, K3NG, created and maintains the API described below.
 
 _https://vk4ghz.com/k3ng-rotator-controller-nextion-development/_
 
@@ -296,6 +296,10 @@ This code would be placed in the Touch Press or Touch Release event of the butto
 [Backslash commands are documented here.](https://github.com/k3ng/k3ng_rotator_controller/wiki/820-Command-Reference#backslash-commands)
 
 The output from backslash commands is returned immediately via the vConResult string API variable.
+
+# Start Up
+
+Upon startup the display can / should send the \?NG command.  This will prompt the Arduino to immediately send the gSC variable, giving the Nextion display the necessary information to determine what features are activated in the Arduino, and adjust the user interface accordingly.
 
 # User Contributions
 
