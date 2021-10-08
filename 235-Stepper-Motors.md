@@ -55,4 +55,4 @@ Since it is possible to toggle the pulse pin with every call to the interrupt ro
 Global counter values (all the way up to 2000) will produce lower frequency pulse generation with frequencies as low as 1Hz being possible.
 
 
-The specification of AZ_VARIABLE_FREQ_OUTPUT_HIGH and EL_VARIABLE_FREQ_OUTPUT_HIGH must not be for frequencies higher than 2000 as that is the maximum pulse frequency that the interrupt routine can produce. Specifying values higher than 2000 will result in no pulses being produced and the motors will not move.
+The values specified for AZ_VARIABLE_FREQ_OUTPUT_HIGH and EL_VARIABLE_FREQ_OUTPUT_HIGH must not be higher than 2000, as that value results in the maximum pulse frequency that the interrupt routine can produce. Specifying values higher than 2000 will result in **no** pulses being produced and the motor will not move.
