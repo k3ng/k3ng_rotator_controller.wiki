@@ -1,4 +1,4 @@
-Stepper Motors
+## Stepper Motors
 
 The K3NG rotator project is able to drive stepper motors for both azimuth and elevation movement.
 
@@ -40,15 +40,15 @@ With the above definitions connect `az_stepper_motor_pulse` pin to the step/puls
 
 Similarly for elevator control with the `rotate_up` and `rotate_down` pins controlling the direction of rotation and `el_stepper_motor_pulse` providing the step/pulse signal.
 
-**How the stepper motor pulse is generated**
+## How the stepper motor pulse is generated
 
 The stepper motor pulse is created in a timer interrupt routine. This timer interrupt is triggered every 250us.
 
-A global counter value is set which relates to the desired frequency of the pulse train and inside the interrupt routine anoither counter is incremented and compared with the global value. When the internal counter exceeds the global value it toggles the state of the pulse pin.
+Externally to the interrupt routine a global counter variable is set which relates to the desired frequency of the pulse train and inside the interrupt routine another counter is incremented and compared with the global value. When the internal counter exceeds the global value it toggles the state of the pulse pin.
 
-Since it is possible to toggle the pulse pin with every call to the interrupt routine (the global counter value would be 1 and exceeded with every interrupt call) a full cycle of the pulse pin can occur every 500us and therefore the maximum rate of pulse generation is 2000Hz.
+Since it is possible to toggle the pulse pin with every call to the interrupt routine (the global counter value would be 1 and exceeded by the internal counter with every interrupt call) a full on/off cycle of the pulse pin can occur every 500us and therefore the maximum rate of pulse generation is 2000Hz.
 
-Global counter values (all the way up to 2000) will produce lower freqwuency pulse generation all the way down to 1Hz being possible.
+Global counter values (all the way up to 2000) will produce lower frequency pulse generation with frequencies as low as 1Hz being possible.
 
 
 The specification of AZ_VARIABLE_FREQ_OUTPUT_HIGH and EL_VARIABLE_FREQ_OUTPUT_HIGH must not be for frequencies higher than 2000 as that is the maximum pulse frequency that the interrupt routine can produce. Specifying values higher than 2000 will result in no pulses being produced and the motors will not move.
