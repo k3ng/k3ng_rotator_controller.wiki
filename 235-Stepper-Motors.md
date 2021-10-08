@@ -2,8 +2,12 @@
 
 The K3NG rotator project is able to drive stepper motors for both azimuth and elevation movement.
 
-The code is set up drive the motors through an intermediary stepper motor controller. The K3NG rotator code code provides step (pulse) and direction signals and the stepper motor controller device sequences the connection and polarity of currents to the motor windings. This assumes bipolar stepper motors, however different types of stepper could be controlled with the appropriate stepper motor controller device. The interface to the K3NG code on a microcontroller must not require anything more than step (pulse) and direction signals.
 
+In the file _rotator_features.h_ uncomment the line `#define FEATURE_STEPPER_MOTOR`
+
+Note the comment regarding the use of Timerfive library. On an Arduino ATMEGA2560 it is desirable to use timer 5 for the timer interrupt facility as this avoids any possible issue with other Arduino functions that might use Timer 1.
+
+The code is set up drive the motors through an intermediary stepper motor controller. The K3NG rotator code code provides step (pulse) and direction signals and the stepper motor controller sequences the connection and polarity of currents to the motor windings. This assumes bipolar stepper motors, however different types of stepper could be controlled with the appropriate stepper motor controller device. The interface to the K3NG code on a microcontroller must not require anything more than step (pulse) and direction signals.
 
 The relevant pins are defined in the file _rotator_pins.h_ and for azimuth are -
 
