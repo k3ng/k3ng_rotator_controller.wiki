@@ -14,7 +14,9 @@ The following list is the best description of each type that I can deduce.
 
 **apply_azimuth_offset()**;     applies azimuth_offset to raw_azimuth, (but in the code only for negative values of azimuth_offset).
 
-**convert_raw_azimuth_to_real_azimuth();**   for positive values of raw_azimuth, it removes integer multiples of 360 from the raw_azimuth value, otherwise for negative values of raw_azimuth it adds 360 to raw_azimuth;  **real_azimuth** (simply called azimuth) ends up either in the range 135 to 360 or from 0 to 225. **azimuth **is always between 0 and 359.
+**convert_raw_azimuth_to_real_azimuth();**   for positive values of raw_azimuth, it removes integer multiples of 360 from the raw_azimuth value, otherwise for negative values of raw_azimuth it adds 360 to raw_azimuth;
+
+**real_azimuth** (simply called azimuth) ends up either in the range 135 to 360 or from 0 to 225. **azimuth **is always between 0 and 359.
 
 **analog_az** is the analog value read from the azimuth feedback potentiometer by the ADC. It is in the range 0 to 1023.
 
