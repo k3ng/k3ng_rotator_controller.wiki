@@ -1,8 +1,16 @@
 # Introduction
 
 I2C sensors offer some real neat options for sensing azimuth and elevation.  These devices are commonly used in game controllers and mobile devices to sense position or movement of the device.  Magnetometers or digital compasses measure azimuth and accelerometers can be used to sense the Earth's gravity and provide an elevation reading.
+
 One issue facing the builder using these devices is the distance limitations of the I2C bus.  I don't know the exact limit, but anecdotal evidence leads me to believe it is several meters, which poses a problem when attempting to use these devices on an antenna up a tower or in an array perhaps several hundred meters from the operating position.
+
 But, never fear, others have thought of this issue and as usual we have a solution.  The controller code allows you to compile code for a remote unit which interfaces with a host unit located inside.  The remote unit interfaces with the position sensor devices locally at the rotator/antenna location.  Any normally supported position sensor can be used with the remote unit, including potentiometers, rotary encoders, and I2C devices.  The host unit talks to the remote via serial or Ethernet using a simple protocol, querying it periodically for azimuth and elevation.  The control protocol also offers some ancillary commands for controlling output pins, sniffing remote serial ports, and sending data out remote serial ports which may be useful for automatting other things out at the tower such as antenna switching.  But I digress.
+
+# Terminology
+
+In the Groups.io group and in code you will see references to "slave" units.  This terminology is being changed to "remote" units.  The remote unit is the unit that is not located at your operating position and usually would be located near or on your tower or antenna array.  The master unit may also be referred to as a "local" or "host" unit.
+
+The term "slave" isn't politically correct these days, however "local" and "remote" sounds more friendly anyways and I'd like to think both units are good friends and enjoy getting the job done together. :-)
 
 # Hardware
 
@@ -38,11 +46,11 @@ For an Ethernet link, configure the Ethernet port settings:
     #define ETHERNET_IP_GATEWAY 192,168,1,1
     #define ETHERNET_IP_SUBNET_MASK 255,255,255,0
 
- … and configure the address of the remote slave:
+ … and configure the address of the remote unit:
 
     #define ETHERNET_SLAVE_IP_ADDRESS 192,168,1,173
 
-# Remote Unit Compilation and Configuration
+# Remote Unit Configuration and Compilation
 
 To configure a remote unit, do the following:
 
@@ -54,20 +62,38 @@ To configure a remote unit, do the following:
 
 DO NOT activate any computer interface protocols such as FEATURE_YAESU_EMULATION or FEATURE_EASYCOM_EMULATION.  The serial port on the remote will talk the host/remote protocol.
 
-If using an Ethernet link, configure the Ethernet port on the slave unit:
+If using an Ethernet link, configure the Ethernet port on the remote unit:
 
     #define ETHERNET_MAC_ADDRESS 0xDE,0xAD,0xBE,0xEF,0xFE,0xEE 
     #define ETHERNET_IP_ADDRESS 192,168,1,173
     #define ETHERNET_IP_GATEWAY 192,168,1,1
     #define ETHERNET_IP_SUBNET_MASK 255,255,255,0
 
-If using an Ethernetlink master/slave link, don’t forget to use different IP and MAC addresses for the master and slave units!
+If using an Ethernet master/remote link, don’t forget to use different IP and MAC addresses for the master and remote units!
 
-# Master/Slave Protocol
+If you have only one axis sensor on the remote unit and one on the master you will need to enable a sensor of the other axis on the remote for the remote code to compile.  For example, you have an azimuth potentiometer on the master and an I2C elevation sensor on the remote, you should enable an azimuth sensor on the remote, even though you do not have one connected.
 
-In order to operate a master/slave system you do not need to know the master/slave serial protocol, but the master/slave protocol is simple and easy to understand.  The design goals included fixed length arguments, consistent responses and event messages, and human-creatable and readable commands to insure easy testing and debugging.  Below is a summary of the protocol.
+On the master you would configure:
 
-### Host to Remote Commands
+    #define FEATURE_ELEVATION_CONTROL 
+    #define FEATURE_YAESU_EMULATION
+    #define FEATURE_AZ_POSITION_POTENTIOMETER
+    #define FEATURE_EL_POSITION_GET_FROM_REMOTE_UNIT 
+    #define FEATURE_MASTER_WITH_SERIAL_SLAVE
+
+and on the remote configure:
+
+    #define FEATURE_ELEVATION_CONTROL
+    #define FEATURE_REMOTE_UNIT_SLAVE
+    #define FEATURE_AZ_POSITION_POTENTIOMETER    // "dummy" sensor configuration, not actually used
+    #define FEATURE_EL_POSITION_ADAFRUIT_LSM303  // example I2C based sensot
+
+
+# Master/Remote Protocol
+
+In order to operate a master/remote system you do not need to know the master/remote serial protocol, but the master/remote protocol is simple and easy to understand.  The design goals included fixed length arguments, consistent responses and event messages, and human-creatable and readable commands to insure easy testing and debugging.  Below is a summary of the protocol.
+
+### Master to Remote Commands
 
     PG - ping; the remote should respond with "PG"
     AZ - read azimuth
