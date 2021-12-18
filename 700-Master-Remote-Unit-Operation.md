@@ -275,7 +275,7 @@ To use an analog pin in this way, do this:
     #define rotate_cw A0+100
 
 
-# Pin Mapping Unsupported Applications!
+### Pin Mapping Unsupported Applications!
 
 Please be aware that any mapping of I/O pins that requires fast responses will not work.  This would include pulse inputs, rotary encoders, and stepper motors.  The serial link is simply not fast enough to relay pin state changes for these to work.  (Additionally, some of these are interrupt-based.) For example, you cannot enable FEATURE_AZ_POSITION_PULSE_INPUT on the master and then map az_position_pulse_pin to a pin on the remote unit.  In this instance you should enable FEATURE_AZ_POSITION_GET_FROM_REMOTE_UNIT on the master and enable FEATURE_AZ_POSITION_PULSE_INPUT on the remote and define az_position_pulse_pin as a physical I/O pin on the remote unit.
 
