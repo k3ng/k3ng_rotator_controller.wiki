@@ -12,7 +12,7 @@ For a serial link, the host unit needs to have two hardware serial ports, the us
 
 ## Ethernet
 
-For an Ethernet master/slave you need to have two Ethernet shields, one for the master and one for the slave.  I would recommend using Arduino Mega boards or equivalent homebrew AVR units as you will need more memory to compile and run the Ethernet code.
+For an Ethernet master/remote you need to have two Ethernet shields, one for the master and one for the remote unit.  I would recommend using Arduino Mega boards or equivalent homebrew AVR units as you will need more memory to compile and run the Ethernet code.
 
 # Serial Control Link Details
 
@@ -25,7 +25,7 @@ RF bypassing is a consideration as the remote will be operating in a high RF lev
 The speed of the host/remote serial link is defaulted to 9600 baud, however higher speeds are possible and conversely if issues are encountered the link speed may be lowered.  Configuration tweaking details are below.
 Host Unit Compilation and Configuration
 
-The host unit needs to have the following configured:
+The master unit needs to have the following configured:
 
 A one computer interface protocol, such FEATURE_YAESU_EMULATION or 'FEATURE_EASYCOM_EMULATION'.
 The appropriate azimuth and/or elevation position sensors pointed to the remote unit by activating FEATURE_AZ_POSITION_GET_FROM_REMOTE_UNIT and/or FEATURE_EL_POSITION_GET_FROM_REMOTE_UNIT.  Do not configure any position sensors unless they are directly connected to the host unit.  (You can have one position sensor on a remote unit and one on the host.)
@@ -48,7 +48,7 @@ To configure a remote unit, do the following:
 
 * Activate FEATURE_REMOTE_UNIT_SLAVE
 
-* If using an Etherlink, activate FEATURE_ETHERNET
+* If using Ethernet, activate FEATURE_ETHERNET
 
 * Activate the appropriate azimuth and/or elevation sensors (potentiometers, rotary encoders, I2C sensors) and configure the appropriate pins.
 
