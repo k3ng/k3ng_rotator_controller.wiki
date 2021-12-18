@@ -214,7 +214,7 @@ Another trick you can do is to get the remote unit to do a periodic debug dump u
     \R
     \S\D
 
-#Tweaking the Serial Link Parameters
+# Tweaking the Serial Link Parameters
 
 The serial control link is configured by default for 9600 baud.  To change the link speed on the remote modify this line:
 
