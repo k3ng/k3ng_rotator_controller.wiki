@@ -8,7 +8,7 @@ But, never fear, others have thought of this issue and as usual we have a soluti
 
 # Terminology
 
-In the Groups.io group and in code you will see references to "slave" units.  This terminology is being changed to "remote" units.  The remote unit is the unit that is not located at your operating position and usually would be located near or on your tower or antenna array.  The master unit may also be referred to as a "local" or "host" unit.
+In the Groups.io group and in code you will see references to "slave" units.  This terminology is being changed to "remote" units.  The remote unit is the unit that is not located at your operating position and usually would be located near or on your tower or antenna array.  The master unit may also be referred to as a "local" or "host" unit.  This unit is at your operating position.
 
 The term "slave" isn't politically correct these days, however "local" and "remote" sounds more friendly anyways and I'd like to think both units are good friends and enjoy getting the job done together. :-)
 
