@@ -208,7 +208,7 @@ With the \T command you can see the commands that are being transmitted to the r
 
 These commands turn on remote receive sniffing, suspend automatic commands, send a PG (ping) to the remote.  You should see a ping back.  As you would expect, with the \S command you can send all of the other host/remote protocol commands like AZ, EL, DH, DDL, etc.
 
-Another trick you can do is the get the remote unit to do a period debug dump using this sequence:
+Another trick you can do is to get the remote unit to do a periodic debug dump using this sequence:
 
     \Z
     \R
@@ -251,7 +251,7 @@ Various other host/remote communications settings:
 
 # Special Configurations and Features
 
-## One Sensor on Remote Slave and One on Master Unit
+## One Sensor on Remote Unit and One on Master Unit
 
 The master / remote functionality can be used with one sensor connected to the master and the other connected to the remote.  On the master, specify 
 
@@ -262,14 +262,28 @@ or
 
 for whichever sensor is located on the remote unit, then specify the appropriate locally connected sensor feature for the sensor connected to the master.  The master unit will query the remote only for the _GET_FROM_REMOTE_UNIT feature you’ve configured.
 
-## Remote Unit Pin Control and Reading
+## Remote Unit Pin Control and Reading (Master to Remote I/O Pin Mapping)
 
-I/O pins on the remote slave can be controlled and read by the master unit for most functions.  To redirect a master unit pin function to the remote, simply add 100 to the pin number in the rotator_pins.h file of the master unit.  For example, to redirect the pin for rotate_cw to pin 13 on the remote, specify this in the rotator_pins.h file:
+I/O pins on the remote unit can be controlled and read by the master unit for most functions.  To redirect a master unit pin function to the remote, simply add 100 to the pin number in the rotator_pins.h file of the master unit.  For example, to redirect the pin for rotate_cw to pin 13 on the remote, specify this in the rotator_pins.h file:
 
     #define rotate_cw 113
 
-This will make pin 13 on the remote slave become the rotate_cw pin.
+This will make pin 13 on the remote unit become the rotate_cw pin.
 
 To use an analog pin in this way, do this:
 
     #define rotate_cw A0+100
+
+
+# Pin Mapping Unsupported Applications!
+
+Please be aware that any mapping of I/O pins that requires fast responses will not work.  This would include pulse inputs, rotary encoders, and stepper motors.  The serial link is simply not fast enough to relay pin state changes for these to work.  (Additionally, some of these are interrupt-based.) For example, you cannot enable FEATURE_AZ_POSITION_PULSE_INPUT on the master and then map az_position_pulse_pin to a pin on the remote unit.  In this instance you should enable FEATURE_AZ_POSITION_GET_FROM_REMOTE_UNIT on the master and enable FEATURE_AZ_POSITION_PULSE_INPUT on the remote and define az_position_pulse_pin as a physical I/O pin on the remote unit.
+
+There is currently no way to configure stepper motors on a remote unit.  You will need to have the stepper pins on the master unit and have the stepper motor control lines go from the master unit to the tower / antenna array location.
+
+PWM pins like rotate_cw_pwm, rotate_ccw_pwm, and rotate_cw_ccw_pwm can be mapped from the master to a remote unit as the PWM functionality is controlled within the remote unit.
+
+You should always use FEATURE_AZ_POSITION_GET_FROM_REMOTE_UNIT or FEATURE_EL_POSITION_GET_FROM_REMOTE_UNIT on a master unit to read a sensor on a remote unit rather than attempting to use the native sensor FEATURE_AZ_POSITION_ on the master and pin mapping to a remote unit.
+
+
+
