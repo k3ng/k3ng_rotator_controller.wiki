@@ -73,6 +73,7 @@ Backslash commands are available by default and are available regardless of acti
     \Kx                 - force disable the az brake even if a pin is defined (x: 0 = enable, 1 = disable)
     \K                  - display the current az brake state
     \L                  - rotate to long path
+    \M                  - query moon azimuth and elevation
     \Mx                 - activate or deactivate moon tracking (x: 0 = deactivate, 1 = activate)
     \Nxx                - change I/O pin HIGH, xx = pin number
     \Oyyyymmddhhmm[ss]  - set clock (enter UTC time, not local time, seconds are optional) 
@@ -83,6 +84,7 @@ Backslash commands are available by default and are available regardless of acti
     \R                  - remote port receive sniff activate/deactivate
     \S[string]          - send text out remote port
     \T                  - remote port transmit sniff activate/deactivate
+    \U                  - query sun azimuth and elevation
     \Ux                 - activate or deactivate sun tracking (x: 0 = deactivate, 1 = activate)
     \V[-]x[.][x][x][x]  - configure clock timezone offset in hours
     \Wxxyyy             - turn on pin PWM; xx = pin number, yyy = PWM value (0-255)
