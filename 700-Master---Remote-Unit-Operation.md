@@ -30,15 +30,19 @@ Depending on your particular installation, some line and signal conditioning may
 A more robust solution would be to use specialized chips or a simple transistor interface to convert the 5 volt logic levels to standard RS-232 voltage levels which are +12 to 25 volts for a logic low, and -12 to -25 volts for a logic low.  This however may be overkill.
 
 RF bypassing is a consideration as the remote will be operating in a high RF level environment and any long cabling will undoubtedly pick up RF along the way.  Bypass capacitors of 0.01 uF or 0.001 uF should be placed on both serial lines at the host and remote units.  RF shielding is another consideration for the remote unit.
-The speed of the host/remote serial link is defaulted to 9600 baud, however higher speeds are possible and conversely if issues are encountered the link speed may be lowered.  Configuration tweaking details are below.
+
+The speed of the host/remote serial link is defaulted to 9600 baud, however higher speeds are possible and conversely if issues are encountered the link speed may be lowered.  Configuration tweaking details are below.  (I have experienced some issues operation the master control port at 115200 baud and the master/remote link also at 115200 baud.  Your mileage may vary.)
+
 Host Unit Compilation and Configuration
 
 The master unit needs to have the following configured:
 
 A one computer interface protocol, such FEATURE_YAESU_EMULATION or 'FEATURE_EASYCOM_EMULATION'.
 The appropriate azimuth and/or elevation position sensors pointed to the remote unit by activating FEATURE_AZ_POSITION_GET_FROM_REMOTE_UNIT and/or FEATURE_EL_POSITION_GET_FROM_REMOTE_UNIT.  Do not configure any position sensors unless they are directly connected to the host unit.  (You can have one position sensor on a remote unit and one on the host.)
+
 For a serial link uncomment #define FEATURE_MASTER_WITH_SERIAL_SLAVE .  For an Ethernet link, uncomment #define FEATURE_MASTER_WITH_ETHERNET_SLAVE  and #define FEATURE_ETHERNET. 
 Configure the usual button pins, rotate pins, etc.
+
 For an Ethernet link, configure the Ethernet port settings:
 
     #define ETHERNET_MAC_ADDRESS 0xDE,0xAD,0xBE,0xEF,0xFE,0xED
@@ -49,6 +53,13 @@ For an Ethernet link, configure the Ethernet port settings:
  … and configure the address of the remote unit:
 
     #define ETHERNET_SLAVE_IP_ADDRESS 192,168,1,173
+
+If you have your rotation relays / motors connected to the remote unit, enable these, as needed:
+
+#define FEATURE_MASTER_SEND_AZ_ROTATION_COMMANDS_TO_REMOTE
+#define FEATURE_MASTER_SEND_EL_ROTATION_COMMANDS_TO_REMOTE
+
+The Master to Remote I/O pin mapping method mentioned below is another way to accomplish this, however as of version 2021.12.27.02, the recommended method of controlling rotation hardware via a remote is using the above FEATUREs.
 
 # Remote Unit Configuration and Compilation
 
@@ -279,11 +290,13 @@ To use an analog pin in this way, do this:
 
 Please be aware that any mapping of I/O pins that requires fast responses will not work.  This would include pulse inputs, rotary encoders, and stepper motors.  The serial link is simply not fast enough to relay pin state changes for these to work.  (Additionally, some of these are interrupt-based.) For example, you cannot enable FEATURE_AZ_POSITION_PULSE_INPUT on the master and then map az_position_pulse_pin to a pin on the remote unit.  In this instance you should enable FEATURE_AZ_POSITION_GET_FROM_REMOTE_UNIT on the master and enable FEATURE_AZ_POSITION_PULSE_INPUT on the remote and define az_position_pulse_pin as a physical I/O pin on the remote unit.
 
-There is currently no way to configure stepper motors on a remote unit.  You will need to have the stepper pins on the master unit and have the stepper motor control lines go from the master unit to the tower / antenna array location.
-
 PWM pins like rotate_cw_pwm, rotate_ccw_pwm, and rotate_cw_ccw_pwm can be mapped from the master to a remote unit as the PWM functionality is controlled within the remote unit.
 
 You should always use FEATURE_AZ_POSITION_GET_FROM_REMOTE_UNIT or FEATURE_EL_POSITION_GET_FROM_REMOTE_UNIT on a master unit to read a sensor on a remote unit rather than attempting to use the native sensor FEATURE_AZ_POSITION_ on the master and pin mapping to a remote unit.
+
+Stepper motors will function on a remote unit.  On the remote enable FEATURE_STEPPER_MOTOR and define and connect the appropriate I/O pins on the remote hardware.  On the master unit, enable FEATURE_MASTER_SEND_AZ_ROTATION_COMMANDS_TO_REMOTE and/or FEATURE_MASTER_SEND_EL_ROTATION_COMMANDS_TO_REMOTE.
+
+
 
 
 
