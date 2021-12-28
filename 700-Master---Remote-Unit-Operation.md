@@ -33,7 +33,7 @@ RF bypassing is a consideration as the remote will be operating in a high RF lev
 
 The speed of the host/remote serial link is defaulted to 9600 baud, however higher speeds are possible and conversely if issues are encountered the link speed may be lowered.  Configuration tweaking details are below.  (I have experienced some issues operation the master control port at 115200 baud and the master/remote link also at 115200 baud.  Your mileage may vary.)
 
-Host Unit Compilation and Configuration
+# Host Unit Compilation and Configuration
 
 The master unit needs to have the following configured:
 
@@ -56,8 +56,8 @@ For an Ethernet link, configure the Ethernet port settings:
 
 If you have your rotation relays / motors connected to the remote unit, enable these, as needed:
 
-#define FEATURE_MASTER_SEND_AZ_ROTATION_COMMANDS_TO_REMOTE
-#define FEATURE_MASTER_SEND_EL_ROTATION_COMMANDS_TO_REMOTE
+    #define FEATURE_MASTER_SEND_AZ_ROTATION_COMMANDS_TO_REMOTE
+    #define FEATURE_MASTER_SEND_EL_ROTATION_COMMANDS_TO_REMOTE
 
 The Master to Remote I/O pin mapping method mentioned below is another way to accomplish this, however as of version 2021.12.27.02, the recommended method of controlling rotation hardware via a remote is using the above FEATUREs.
 
@@ -123,6 +123,13 @@ In order to operate a master/remote system you do not need to know the master/re
     SDx - deactivate serial read event; x = port #
     SSxyyyyyy... - serial write sting; x = port #, yyyy = string of characters to send (variable length)
     SAx - activate serial read event; x = port #
+    RL - rotate left (CCW)
+    RR - rotate right (CW)
+    RU - rotate up
+    RD - rotate down
+    RA - stop azimuth rotation
+    RE - stop elevation rotation
+    RS - stop all rotation
     RB - reboot
     CL - read the clock
 
@@ -182,27 +189,21 @@ If the remote unit appears to be functioning properly, it's time to connect the 
 
 If all goes well, the host unit should be reading the azimuth and/or elevation from the remote unit and report normally, just as though the position sensors were connected directly to the host unit.  If not, the \d command should be used to view debugging information.  In host mode, the debug dump displays an additional line showing link command counters:
 
-    debug: 2013042001BETA GS-232B
-     AZ: IDLE Q: - AZ: 178.3 (raw: 178.3) Target: 0.0 (raw: 0.0) AZ Speed Norm: 255 Current: 255
-     EL: IDLE Q: - EL: -50.7 Target: 0.0
-     AZ: 180-450 AZ ana: 4-1009 EL ana: 2-1018
-     Remote: Command: 1 Good: 31736 Bad: 0 Index: 0 CmdTouts: 0 BuffTouts: 0 Result: -50.70
+    debug:  2021.12.27.01           2021-12-28 01:42:23Z    SLAVE_SYNC_GPS          GS-232B
+            AZ:IDLE  Q:-  AZ:66.6  AZ_raw:426.6  Start:180  Rotation_Capability:450  Raw_Az_Range:180-630  AZ_Speed_Norm:253  Current:253  Offset:0.00
+            EL:IDLE  Q:-  EL:103.7  EL_Speed_Norm:253  Current:253  Offset:0.00
+            Remote_Slave: Good:18973 Bad:268 CmdTouts:2 BuffTouts:0
+            CONFIG_NOT_DIRTY
 
 Here's a description of the counters:
-
-Command: The current or most recently executed link command.  1 = AZ, 2 = EL
 
 Good: The number of successfully executed commands.  This counter rolls over at 65,536.
 
 Bad: The number of unsuccessful commands.  This may included commands that timed out waiting for a response or responses received that were malformed or invalid.  This counter rolls over at 65,536.
 
-Index: The number of bytes currently in the serial receive buffer.  A non-zero value indicates a response is in progress or errant bytes are sitting in the buffer.  (If bytes sit in the buffer for a period of time, the buffer is cleared and a buffer timeout is registered.)
-
 CmdTouts: The number of commands that timed out awaiting a response from the remote.
 
 BuffTouts: The number of times we received bytes from the remote, but no terminating carriage return.  Without a carriage return, the response is considered incomplete and the receive buffer on the host is cleared.
-
-Result: This is the last valid result received from an AZ or EL command.  Normally this value will match the azimuth or elevation displayed in the debug dump lines.
 
 A number of remote communications debugging commands are available on the host for troubleshooting and overall playing around:
 
@@ -237,10 +238,25 @@ And on the host unit, modify this line:
 
 Various other host/remote communications settings:
 
+The remote unit will timeout and clear its receive buffer if a complete command is not received in this amount of time:
+
     #define REMOTE_BUFFER_TIMEOUT_MS 250
+
+The master unit will timeout and consider it a Bad command if a command sent to the remote doesn't receive a valid response in this amount of time:
+
     #define REMOTE_UNIT_COMMAND_TIMEOUT_MS 2000
+
+This is how often the master unit queries the remote for the azimuth:
+ 
     #define AZ_REMOTE_UNIT_QUERY_TIME_MS 150
+
+This is how often the master unit queries the remote for the elevation:
+
     #define EL_REMOTE_UNIT_QUERY_TIME_MS 150
+
+The remote unit will stop a rotation command if it doesn't receive a ping (PG) within this amount of time (unit is mS):
+
+    #define REMOTE_UNIT_ROTATION_TIMEOUT 5000
 
 # Ethernet 
 
