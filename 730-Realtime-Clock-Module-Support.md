@@ -40,7 +40,11 @@ Use the \d command to see the status of the clock.  In the example below the clo
 The clock states are:
 
   FREE_RUNNING - No synchronization with RTC or GPS
+
   RTC_SYNC - Using the realtime clock for time
+
   GPS_SYNC - Synchronized to GPS
+
   SLAVE_SYNC - The master unit clock is synchronized to the slave unit clock
+
   SLAVE_SYNC_GPS - The master unit clock is synchronized to the slave unit clock and the slave is synchronized to GPS
