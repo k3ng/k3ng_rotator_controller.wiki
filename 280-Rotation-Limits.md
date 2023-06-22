@@ -1,6 +1,7 @@
 ## Rotation Limits
 
-Software
+##Software
+
 If you would like to set software limits for the azimuth rotation commands and buttons uncomment this line:
 
 `#define OPTION_AZ_MANUAL_ROTATE_LIMITS`
