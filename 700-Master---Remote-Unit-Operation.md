@@ -1,9 +1,10 @@
 # SPECIAL NOTE!
 
-Master/remote code is broken in the latest code.  It is believed that version 2021.11.22.01 is the most recent version that has remote/master functionality working correctly.  This code is located here:
+Master/remote functionality is broken in the latest code.  It is believed that version 2021.11.22.01 is the most recent version that has remote/master functionality working correctly.  This code is located here:
 
 https://github.com/k3ng/k3ng_rotator_controller/tree/8a5e6f339c9e7603bc7f222c15bb1f92b61da179
 
+This will get fixed in the latest code someday...  Sorry.
 
 # Introduction
 
