@@ -1,3 +1,10 @@
+# SPECIAL NOTE!
+
+Master/remote code is broken in the latest code.  It is believed that version 2021.11.22.01 is the most recent version that has remote/master functionality working correctly.  This code is located here:
+
+https://github.com/k3ng/k3ng_rotator_controller/tree/8a5e6f339c9e7603bc7f222c15bb1f92b61da179
+
+
 # Introduction
 
 I2C sensors offer some real neat options for sensing azimuth and elevation.  These devices are commonly used in game controllers and mobile devices to sense position or movement of the device.  Magnetometers or digital compasses measure azimuth and accelerometers can be used to sense the Earth's gravity and provide an elevation reading.
