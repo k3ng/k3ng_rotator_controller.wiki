@@ -5,6 +5,7 @@ The main sketch _k3ng_rotator_controller.ino_ uses a number of variable labels t
 The following list is the best description that I can deduce for each variable.
 
 **analog_az** = analogReadEnhanced(rotator_analog_az);
+
 This is the value read by the ADC, its digital range is 0 - 1023
 
 **raw_azimuth** = float_map(analog_az, configuration.analog_az_full_ccw, configuration.analog_az_full_cw, configuration.azimuth_starting_point, (configuration.azimuth_starting_point + configuration.azimuth_rotation_capability));
