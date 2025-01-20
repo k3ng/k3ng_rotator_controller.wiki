@@ -12,7 +12,7 @@ This is the value read by the ADC on the Arduino. The range of this variable is 
 
 So, the **raw_azimuth** is determined by mapping the range of possible values from the ADC, to the range of possible headings. For example, for a 450 degree north centered rotator, which has a starting azimuth AZIMUTH_STARTING_POINT_DEFAULT of 135 and AZIMUTH_ROTATION_CAPABILITY_DEFAULT of 450, the **raw_azimuth** could have a value anywhere from 135 to 585.
 
-**azimuth**  (might also referred to as real_azimuth) is always a value between 0 and 359. This value is displayed as the heading.
+**azimuth**  (might also be referred to as **real_azimuth**) is always a value between 0 and 359. This value is displayed as the heading.
 
 **apply_azimuth_offset()**;  
 Applies azimuth_offset to raw_azimuth, (but oddly, only for negative values of azimuth_offset).
