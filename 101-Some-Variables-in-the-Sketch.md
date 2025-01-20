@@ -15,9 +15,9 @@ So, the **raw_azimuth** is determined by mapping the range of possible values fr
 **azimuth**  (might also be referred to as **real_azimuth**) is always a value between 0 and 359. This value is displayed as the heading.
 
 **apply_azimuth_offset()**;  
-Applies azimuth_offset to raw_azimuth, (but oddly, only for negative values of azimuth_offset).
+Applies **azimuth_offset** to **raw_azimuth**, (but oddly, only for negative values of **azimuth_offset**).
 
-**convert_raw_azimuth_to_real_azimuth();**  for positive values of raw_azimuth, it removes integer multiples of 360 from the raw_azimuth value, otherwise for negative values of raw_azimuth it adds 360 to raw_azimuth;
+**convert_raw_azimuth_to_real_azimuth();**  for positive values of **raw_azimuth**, it removes integer multiples of 360 from the raw_azimuth value, otherwise for negative values of **raw_azimuth** it adds 360 to **raw_azimuth**;
 
 **heading** is a variable used for many non-potentiometer position sensors.
 
