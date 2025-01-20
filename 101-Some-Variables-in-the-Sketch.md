@@ -8,6 +8,7 @@ The following list is the best description that I can deduce for each variable.
 This is the value read by the ADC, its digital range is 0 - 1023
 
 **raw_azimuth** = float_map(analog_az, configuration.analog_az_full_ccw, configuration.analog_az_full_cw, configuration.azimuth_starting_point, (configuration.azimuth_starting_point + configuration.azimuth_rotation_capability));
+
 For example, for a 450 degree north centered rotator, which has a starting azimuth AZIMUTH_STARTING_POINT_DEFAULT of 135 and AZIMUTH_ROTATION_CAPABILITY_DEFAULT of 450, the **raw_azimuth** could have a value anywhere from 135 to 585.
 
 **azimuth**  (might also referred to as real_azimuth) is always a value between 0 and 359. This value is displayed as the heading.
