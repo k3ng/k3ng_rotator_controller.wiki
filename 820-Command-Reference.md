@@ -1,4 +1,4 @@
-NOTE: if using a terminal emulation app to send seria lcommands to the rotator controller, the app must append a Carriage Return (CR) and a Line Feed (LF, sometimes referred to a New Line (NL))
+### NOTE: if using a terminal emulation app to send serial commands to the rotator controller, the app must append a Carriage Return (CR) and a Line Feed (LF, sometimes referred to a New Line (NL)) to the sent command string.
 
 # Yaesu GS-232 Commands
 
